@@ -23,3 +23,7 @@
 - Estaría bastante bien que las placas de este año tengan alguna forma para indicar que alguna operación en la FLASH esta en marcha para evitar que se realicen operaciones que puedan corromper la FLASH.
 
 - También es importante que cuando una placa reciba la orden de saltar al bootloader, antes compruebe que ninguna operación se esta realizando en la FLASH y esperar a que acabe si alguna esta en marcha antes de saltar. 
+
+## Problemas conocidos del módulo:
+
+Al escirbir en dos páginas distintas a la vez consume 256KB de ram en vez de los 128KB que consume al escribir solo una. Esta ineficiencia se puede corregir si fuese necesario, aunque para el uso esperado de esta libreria no deberia ser un problema.
