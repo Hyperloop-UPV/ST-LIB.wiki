@@ -1,7 +1,7 @@
 # 🤖 Code generation 🤖 
 This page covers configuration and usage of the CubeMX code generation tool.
 
-## How to deactivate HAL peripheral init functions
+### How to deactivate HAL peripheral init functions
 1. Go to the .ioc view
 2. Project manager ➡️ Advanced Settings
 3. Mark the do not generate function call option on the desired peripheral
