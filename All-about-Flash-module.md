@@ -1,5 +1,4 @@
 ## The problems that we can find using the FLASH are the following:
-- Lo primero, hay que tener en cuenta que la FLASH es bastante delicada, un fallo en la alimentación o que esta sea inestable durante un proceso de borrado, escritura o incluso cuando esta no esta realizando ninguna operación podría causar problemas. 
 
 - First of all, it must be taken into account that the FLASH is quite delicate, a power failure or that it is unstable during a erasion or writing process or even when it is not performing any operation could cause problems.
 
@@ -26,4 +25,4 @@
 
 ## Module Known Issues:
 
-Al escirbir en dos páginas distintas a la vez consume 256KB de ram en vez de los 128KB que consume al escribir solo una. Esta ineficiencia se puede corregir si fuese necesario, aunque para el uso esperado de esta libreria no deberia ser un problema.
+When writing on two different pages at the same time, it consumes 256KB of ram instead of the 128KB that it consumes when writing only one. This inefficiency can be corrected if necessary, although for the expected use of this library it should not be a problem.
