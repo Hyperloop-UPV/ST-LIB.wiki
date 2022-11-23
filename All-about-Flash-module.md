@@ -1,29 +1,29 @@
-## Los problemas que nos podemos encontrar usando la FLASH son los siguientes:
+## The problems that we can find using the FLASH are the following:
 - Lo primero, hay que tener en cuenta que la FLASH es bastante delicada, un fallo en la alimentación o que esta sea inestable durante un proceso de borrado, escritura o incluso cuando esta no esta realizando ninguna operación podría causar problemas. 
 
-- Hay que tener en cuenta que programar con el debuguer, desde el STM32Cube o desde el STM32Programmer,  mientras la FLASH estaba en uso (escibiendo o borrando) puede traer problemas. Es posible que el valor de la FLASH quede modificado y/o alguna flag quede en estado indeterminado y en cuanto intentamos leer o progamar la FLASH el MCU entra en hard fault.
+- First of all, it must be taken into account that the FLASH is quite delicate, a power failure or that it is unstable during a erasion or writing process or even when it is not performing any operation could cause problems.
 
-- Cuando se quiere programar desde el STM32Programmer es muy importante deshabilita la opción de _Run after programming_ porque esta opción por algún motivo que no he podido determinar provoca que el MCU entre en hard fault.
+- When you want to program from the STM32Programmer it is very important to disable the _Execute after programming_ option because this option for some reason that could not be determined causes the MCU to enter a hard fault.
 
 ![image](https://user-images.githubusercontent.com/58437819/198088304-3a5df0b9-a4b5-4c4f-94ae-d6ca1da710dc.png)
 
 
-## Como solucionar problemas:
+## How to troubleshoot:
 
-- Si lo anterior ocurre (el MCU entra en hard fault cada vez que queremos usar una funcion del módulo) la solución normal es ir al STM32Programmer, seleccionar la ventana _Erasing&Programming_ en el apartado de _Erase flash memory_ seleccionaremos los sectores del 4 al 7 o los que estabamos modificando (no recomiendo modificar ninguno inferior para evitar escrbir por encima del programa) y finalmente le daremos al botón de _Erase selected sectors_. 
+- If the above happens (the MCU goes into hard fault every time we want to use a module function) the normal solution is to go to the STM32Programmer, select the _Erasing&Programming_ window in the _Erase flash memory_ section, we will select the sectors from 4 to 7 or those that we were modifying (we do not recommend modifying any lower ones to avoid writing above the program) and finally we will click on the _Erase selected sectors_ button.
 
 ![image](https://user-images.githubusercontent.com/58437819/198082873-40c0157c-bd53-48d9-ad21-3614926af285.png)
 
--   Un indicador común de que la FLASH tiene algún problema es observarla desde el STM32Programmer y observar patrones de 0x00000000 y 0xFFFFFFFF alternados cada ciertos bytes.
+- A common indicator that the FLASH has a problem is to look at it from the STM32Programmer and see patterns of 0x00000000 and 0xFFFFFFFF alternating every few bytes.
 
-- Si has realizado y comprobado lo anterior y la placa sigue entrando en hard fault seguramente no sea causado por la memoria FLASH.
+- If you have done and verified the above and the board continues to go into hard fault, it is probably not caused by the FLASH memory.
 
-## Consejos para evitar problemas:
+## Tips to avoid problems:
 
-- Estaría bastante bien que las placas de este año tengan alguna forma para indicar que alguna operación en la FLASH esta en marcha para evitar que se realicen operaciones que puedan corromper la FLASH.
+- It would be nice if the boards had some way to indicate that some operation on the FLASH is running to prevent operations that could corrupt the FLASH.
 
-- También es importante que cuando una placa reciba la orden de saltar al bootloader, antes compruebe que ninguna operación se esta realizando en la FLASH y esperar a que acabe si alguna esta en marcha antes de saltar. 
+- It is also important that when a board receives the order to jump to the bootloader, it first checks that no operation is being carried out in the FLASH and waits for it to finish if one is running before jumping.
 
-## Problemas conocidos del módulo:
+## Module Known Issues:
 
 Al escirbir en dos páginas distintas a la vez consume 256KB de ram en vez de los 128KB que consume al escribir solo una. Esta ineficiencia se puede corregir si fuese necesario, aunque para el uso esperado de esta libreria no deberia ser un problema.
