@@ -1,7 +1,7 @@
 ## Los problemas que nos podemos encontrar usando la FLASH son los siguientes:
 - Lo primero, hay que tener en cuenta que la FLASH es bastante delicada, un fallo en la alimentación o que esta sea inestable durante un proceso de borrado, escritura o incluso cuando esta no esta realizando ninguna operación podría causar problemas. 
 
-- Hay que tener en cuenta que programar con el debuguer, desde el STM32Cube o desde el STM32Programmer,  mientras la FLASH estaba en uso (escibiendo o borrando) puede traer problemas. Es posible que el valor de la FLASH quede modificado y/o alguna flag quede mal puesta y en cuanto intentamos leer o progamar la FLASH el MCU entra en hard fault.
+- Hay que tener en cuenta que programar con el debuguer, desde el STM32Cube o desde el STM32Programmer,  mientras la FLASH estaba en uso (escibiendo o borrando) puede traer problemas. Es posible que el valor de la FLASH quede modificado y/o alguna flag quede en estado indeterminado y en cuanto intentamos leer o progamar la FLASH el MCU entra en hard fault.
 
 - Cuando se quiere programar desde el STM32Programmer es muy importante deshabilita la opción de _Run after programming_ porque esta opción por algún motivo que no he podido determinar provoca que el MCU entre en hard fault.
 
@@ -10,7 +10,7 @@
 
 ## Como solucionar problemas:
 
-- Si lo anterior ocurre (el MCU entra en hard fault cada vez que queremos usar una funcion del módulo) la solución normal es ir al STM32Programmer, seleccionar la ventana _Erasing&Programming_ en el apartado de _Erase flash memory_ seleccionaremos los sectores del 4 al 7 y finalmente le daremos al botón de _Erase selected sectors_. 
+- Si lo anterior ocurre (el MCU entra en hard fault cada vez que queremos usar una funcion del módulo) la solución normal es ir al STM32Programmer, seleccionar la ventana _Erasing&Programming_ en el apartado de _Erase flash memory_ seleccionaremos los sectores del 4 al 7 o los que estabamos modificando (no recomiendo modificar ninguno inferior para evitar escrbir por encima del programa) y finalmente le daremos al botón de _Erase selected sectors_. 
 
 ![image](https://user-images.githubusercontent.com/58437819/198082873-40c0157c-bd53-48d9-ad21-3614926af285.png)
 
