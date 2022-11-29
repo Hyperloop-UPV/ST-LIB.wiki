@@ -41,7 +41,7 @@ Packet is a class with the aim of automating the creation for a union-like buffe
 
 It can be seen as a special type of LinkedList of PacketValues. 
 
-Each of the Packets contains an id value ,which by now is a two bytes length unsigned int, which is used to identify the Packet from both ends of the communication protocol.
+Each of the Packets contains an id value ,by now is a two bytes length unsigned int, which is used to identify the Packet from both ends of the communication protocol.
 
 A packet is contructed the following way:
 
