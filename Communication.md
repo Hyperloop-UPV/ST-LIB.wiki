@@ -37,3 +37,12 @@ size_t size_of_variable = speed_packet_value.size() //returns sizeof(cast_type) 
 
 # Packet
 
+Packet is a class with the aim of automating the creation for a union-like buffer, a buffer with zero aligment between data of different types where each of the elements can be accesed individually while still being able to manipualate the buffer as a whole. 
+
+It can be seen as a special type of LinkedList of PacketValues. 
+
+Each of the Packets contains an id value ,which by now is a two bytes length unsigned int, which is used to identify the Packet from both ends of the communication protocol.
+
+A packet is contructed the following way:
+
+
