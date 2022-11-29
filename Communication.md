@@ -55,7 +55,7 @@ Packets have two main functionalities:
 
     The memory in the buffer is in the same order as introduced in the PacketValues List
 
-    The average time complecity of building a Packet is Ɵ(n) where n is the number of PacketValues while the worst case scenario is O(2n) which only 
+    The average time complexity of building a Packet is Ɵ(n) where n is the number of PacketValues while the worst case scenario is O(2n) which only 
     takes place the first time a Packet is built as it has to calculate how much space is needed to malloc for the buffer.
 
 - Being loaded: New data can be loaded to a Packet by handling as an argument an eight bit unsigned integer pointer to the save_data() method, this method will perform load() to each of the PacketValues with their corresponding type and postion in the buffer. 
