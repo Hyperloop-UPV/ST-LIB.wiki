@@ -67,3 +67,32 @@ Packets have two main functionalities:
 
 Each of the Packets has its own type beacause they operate with templates as it is the only way of storing multiple different type PacketValues, as 
 PacketValues might also have different types between them. This means that storing multiple Packets inside most dataclasses won't work, tuples will work as each of the elements inside a tuple can be a different type.
+
+An example of use might be the following:
+
+```
+double a = 3.1;
+double b = 3.5;
+Packet packet = {
+    90,
+    PacketValue<uint16_t>(&a,100),
+    PacketValue<uint8_t>(&b,10)
+};
+packet.build(); 
+uint8_t* buffer = packet.buffer; //This is the same as uint8_t* buffer = packet.build()
+
+//Buffer will include the following information 9A 00 36 01 5E 01 in a Little Endian system as 0x009A is 90, 0x0136 is 310 and 0x015E is 350
+
+uint8_t* new_data;
+new_data[0] = 90;
+new_data[1] = 0;
+new_data[2] = 55;
+new_data[3] = 0;
+new_data[4] = 55;
+new_data[5] = 0;
+
+packet.save_data(new_data); // This is the same as Packet<>::save_by_id[90](new_data)
+
+//Now a contains 55 and b also contains 55
+
+```
