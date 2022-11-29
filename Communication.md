@@ -41,8 +41,12 @@ Packet is a class with the aim of automating the creation for a union-like buffe
 
 It can be seen as a special type of LinkedList of PacketValues. 
 
-Each of the Packets contains an id value ,by now is a two bytes length unsigned int, which is used to identify the Packet from both ends of the communication protocol.
+Each of the Packets contains an id value ,by now is a two bytes length unsigned integer, which is used to identify the Packet from both ends of the communication protocol.
 
 A packet is contructed the following way:
 
+![Packet](https://user-images.githubusercontent.com/24866863/204654124-b80f9510-1b2c-4264-864c-35b8bece0799.png)
 
+Packets have two main functionalities:
+
+- Being built: A packet can be built by calling the build() method over it, when a packet is built it performs convert() on all of its PacketValues and copies all of its converted values on a mallocated eigth bit unsigned integer buffer which is returned by the build() method. This buffer
