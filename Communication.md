@@ -51,8 +51,19 @@ Packets have two main functionalities:
 
 - Being built: A packet can be built by calling the build() method over it, when a packet is built it performs convert() on all of its PacketValues and copies all of its converted values on a mallocated eigth bit unsigned integer buffer which is returned by the build() method. 
 
-***
+    This buffer is stored by the packet and can be obtained without building the packet again by accesing the instance variable _buffer_.
 
-This buffer is stored by the packet and can be obtained without building the packet again by accesing the instance variable _buffer_.
+    The memory in the buffer is in the same order as introduced in the PacketValues List
 
- The average time complecity of building a Packet is Ɵ(n) where n is the number of PacketValues while the worst case scenario is O(2n) which only takes place the first time a Packet is built as it has to calculate how much space is needed to malloc for the buffer.
+    The average time complecity of building a Packet is Ɵ(n) where n is the number of PacketValues while the worst case scenario is O(2n) which only 
+    takes place the first time a Packet is built as it has to calculate how much space is needed to malloc for the buffer.
+
+- Being loaded: New data can be loaded to a Packet by handling as an argument an eight bit unsigned integer pointer to the save_data() method, this method will perform load() to each of the PacketValues with their corresponding type and postion in the buffer. 
+
+    Additionally when a new Packet is constructed its save_data function is added to a static map called save_by_id contained in the Packet<> base class 
+    such that when a receiver receives a new payload for a packet it can load this new packet payload just by obtaining its id.
+
+    The id can be obtained from a payload by handling the payload buffer to the static get_id() method of the Packet<> base class
+
+Each of the Packets has its own type beacause they operate with templates as it is the only way of storing multiple different type PacketValues, as 
+PacketValues might also have different types between them. This means that storing multiple Packets inside most dataclasses won't work, tuples will work as each of the elements inside a tuple can be a different type.
