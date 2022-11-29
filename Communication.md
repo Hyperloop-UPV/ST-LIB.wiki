@@ -49,4 +49,8 @@ A packet is contructed the following way:
 
 Packets have two main functionalities:
 
-- Being built: A packet can be built by calling the build() method over it, when a packet is built it performs convert() on all of its PacketValues and copies all of its converted values on a mallocated eigth bit unsigned integer buffer which is returned by the build() method. This buffer is stored by the packet and can be obtained without building the packet again by accesing the instance variable _buffer_. The average time complecity of building a Packet is Ɵ(n) where n is the number of PacketValues while the worst case scenario is O(2n) which only takes place the first time a Packet is built as it has to calculate how much space is needed to malloc for the buffer.
+- Being built: A packet can be built by calling the build() method over it, when a packet is built it performs convert() on all of its PacketValues and copies all of its converted values on a mallocated eigth bit unsigned integer buffer which is returned by the build() method. 
+
+This buffer is stored by the packet and can be obtained without building the packet again by accesing the instance variable _buffer_.
+
+ The average time complecity of building a Packet is Ɵ(n) where n is the number of PacketValues while the worst case scenario is O(2n) which only takes place the first time a Packet is built as it has to calculate how much space is needed to malloc for the buffer.
