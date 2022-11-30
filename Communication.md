@@ -97,7 +97,7 @@ packet.save_data(new_data); // This is the same as Packet<>::save_by_id[90](new_
 
 ```
 
-#Order
+# Order
 
 Order is a peculiar type of Packet, in fact it inherits from it, the only difference between a Packet and an Order is that an Order has a non anonymous function linked to it, this function should be called by the communication protocols when it receives an order.
 
