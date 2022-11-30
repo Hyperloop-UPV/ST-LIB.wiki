@@ -42,7 +42,10 @@ int _write(int file, char *ptr, int len)
 }
 #endif
 ```
-
+Finally we must disable the output buffer in order to print the messages inmediatly. To do this we must add the following code to the _User code 1_:
+```cpp
+setvbuf(stdout, NULL, _IONBF, 0);
+```
 ## Part 2 - Console configuration
 
 To prepare a console capable of receiving data through UART is as simple as following the steps below:
