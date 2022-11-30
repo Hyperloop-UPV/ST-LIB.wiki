@@ -1,1 +1,1 @@
-###  [Hyperloop UPV](https://hyperloopupv.com/#/) ![Logo Hyperloop UPV-10_100x100 (2)](https://user-images.githubusercontent.com/58437819/204697486-8d1d92f6-8b68-4b77-9d5c-f330d13ba92f.png)
+###  [Hyperloop UPV](https://hyperloopupv.com/#/) ![Logo Hyperloop UPV-10_50x50 CROPPED](https://user-images.githubusercontent.com/58437819/204697882-58fa0130-1f27-4086-ac2d-4aa05618bc6b.png)
