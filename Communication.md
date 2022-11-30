@@ -75,8 +75,8 @@ double a = 3.1;
 double b = 3.5;
 Packet packet = {
     90,
-    PacketValue<uint16_t>(&a,100),
-    PacketValue<uint8_t>(&b,10)
+    PacketValue<uint16_t>(&a,10),
+    PacketValue<uint16_t>(&b,10)
 };
 packet.build(); 
 uint8_t* buffer = packet.buffer; //This is the same as uint8_t* buffer = packet.build()
@@ -93,6 +93,6 @@ new_data[5] = 0;
 
 packet.save_data(new_data); // This is the same as Packet<>::save_by_id[90](new_data)
 
-//Now a contains 55 and b also contains 55
+//Now a contains 5.5 and b also contains 5.5
 
 ```
