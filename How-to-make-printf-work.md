@@ -16,8 +16,7 @@ The following tutorial is divided in two parts.
 * The first part explains the code needed for the `printf` function to send messages via UART.
 * The second part explains how to prepare an STM32CubeIDE console to receive and display the messages.
 
-## Part 1
-
+## Part 1 - Necessary code
 In this part we will see how to configure the UART and the code that we must add to make the messages be sent by UART.
 
 The first thing we have to take into account is that we must have a UART configured that has the same pins that we use to program the microcontroller. If we are using a Nucleo this configuration is done by default when creating the project. The recommended options for the UART are those that can be seen in the following figure.
@@ -46,7 +45,7 @@ int _write(int file, char *ptr, int len)
 #endif
 ```
 
-## Part 2
+## Part 2 - Console configuration
 
 To prepare a console capable of receiving data through UART is as simple as following the steps below:
 
