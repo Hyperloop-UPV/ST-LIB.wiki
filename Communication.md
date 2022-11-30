@@ -22,7 +22,7 @@ It contains 3 methods:
 - size() which returns the size in bytes that the cast_type needs to be stored
 
 A real use case might be the following:
-```
+```cpp
 double speed = 5.43;
 double factor = 100;
 using cast_type = uint16_t
@@ -70,7 +70,7 @@ PacketValues might also have different types between them. This means that stori
 
 An example of use might be the following:
 
-```
+```cpp
 double a = 3.1;
 double b = 3.5;
 Packet packet = {
