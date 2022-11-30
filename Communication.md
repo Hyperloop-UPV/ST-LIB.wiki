@@ -96,3 +96,16 @@ packet.save_data(new_data); // This is the same as Packet<>::save_by_id[90](new_
 //Now a contains 5.5 and b also contains 5.5
 
 ```
+
+#Order
+
+Order is a peculiar type of Packet, in fact it inherits from it, the only difference between a Packet and an Order is that an Order has a non anonymous function linked to it, this function should be called by the communication protocols when it receives an order.
+
+![Order](https://user-images.githubusercontent.com/24866863/204822384-2178b362-5d26-4b58-97d4-bdcad89998f8.png)
+
+The callback function can be omitted from the constructor and be later added with the set_callback() method.
+
+Additionally when an Order is constructed its id is added to a static map called on_received in the Packet<> base class which lets the receiver identify the Order and execute the callback just with the payload.
+
+The sender of the Order doesn't have to implement the callback function to the Order if it is not going to respond to it and it's limited to just sending it.
+
