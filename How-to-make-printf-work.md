@@ -1,4 +1,6 @@
-# Introducción
+![Logo Hyperloop UPV-10 CROPPED](https://user-images.githubusercontent.com/58437819/204690695-1fd3cac0-85f5-49c4-99e9-cb20ca89429f.png)
+
+# Introducción 
 
 > Disclaimer: Este tutorial solo ha sido probado en sistemas linux
 
@@ -72,4 +74,16 @@ Para preparar una consola capaz de recibir datos a traves de UART es tan simple 
 8. Finalmente si todo ha ido bien deberiamos ver la consola con el mensaje _CONNECTED_
 
 ![printf_tuto_5](https://user-images.githubusercontent.com/58437819/204688744-16b453e2-a924-4dc1-9de7-76a5518842ba.png)
+
+## Conclusión
+
+Como habreis visto es relativamente sencillo congigurarlo todo y la recomensa es grande. Los `printf` habren un mundo de posibilidades a la hora de hacer testing inimaginable sin estos. Suponen una forma muy fiable de recibir feedback de lo que esta sucediendo.
+
+Si habeis seguido todos los pasos ya podreis escribir vuestro primer programa que haga uso de esta función. El más sencillo posible es enviar un Hola Mundo!.
+```cpp
+printf("Hola Mundo!")
+```
+Cuando se ejecute este programa podreis observar en vuestra consola (aseguraros que teneis seleccionada la que acabamos de crear) el mensaje.
+
+![printf_tuto_6](https://user-images.githubusercontent.com/58437819/204691259-ff46f19a-a937-4c91-b158-c7947a759841.png)
 
