@@ -42,7 +42,7 @@ int _write(int file, char *ptr, int len)
 }
 #endif
 ```
-Finally we must disable the output buffer in order to print the messages inmediatly. To do this we must add the following code to the _User code 1_:
+Finally we must disable the output buffer in order to print the messages inmediatly. To do this we must add the following code to the _User code 1_ or in the _User code 2_:
 ```cpp
 setvbuf(stdout, NULL, _IONBF, 0);
 ```
