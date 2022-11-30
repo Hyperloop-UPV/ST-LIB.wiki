@@ -1,32 +1,34 @@
 ![Logo Hyperloop UPV-10 CROPPED](https://user-images.githubusercontent.com/58437819/204690695-1fd3cac0-85f5-49c4-99e9-cb20ca89429f.png)
 
-# Introducción 
+# Introduction 
 
-> Disclaimer: Este tutorial solo ha sido probado en sistemas linux
+| :warning: Disclaimer          |
+|:---------------------------|
+| This tutorial has only been tested on linux systems     |
 
-A todos en algún momento nos ubiese venido bien poder usar la función `printf` como si el codigo estubiera ejecutandose en nuestro ordenador. El objetivo de este articulo es explicar como podemos hacer funcionar esta funcion en una consola del STM32CubeIDE. 
+At some point, it would have been good for all of us to be able to use the `printf` function as if the code were running on our computer. The objective of this article is to explain how we can make this function work in an STM32CubeIDE console.
 
-Hacer que el `printf` funcione en nuestro ordenador es más complejo de lo que pueda parecer pues lo que queremos es que `printf` escriba en una terminal que se encuentra en un ordenador distinto al que se esta ejecutando el código. Para lograr esto tenemos que hacer que `printf` pueda comunicarse con nuestro ordenador, y para hacerlo cómo esto debe ser a traves del propio cable con el que programamos el microcontrolador. Esto lo podemos lograr usando UART.
+To make `printf` work in our computer is more complex than it may seem because what we want is that `printf` writes in a terminal that is in a different computer to the one that is executing the code. To achieve this we have to make that `printf` can communicate with our computer, and to make it comfortable this must be through the own cable with which we programmed the microcontroller. This can be achieved using UART.
 
 # Tutorial
 
-El siguiente tutorial se divide en dos partes. 
-* En la primera se explica el código que hace falta para que la función `printf` mande los mensajes por UART
-* En la segunda se explica como preparar una consola del STM32CubeIDE para que pueda recibir y mostrar los mensajes.
+The following tutorial is divided in two parts. 
+* The first part explains the code needed for the `printf` function to send messages via UART.
+* The second part explains how to prepare an STM32CubeIDE console to receive and display the messages.
 
-## Parte 1
+## Part 1
 
-En esta parte veremos como configurar el el UART y el código que debemos añadir para hacer que los mensajes se manden por UART.
+In this part we will see how to configure the UART and the code that we must add to make the messages be sent by UART.
 
-Lo primero que tenemos que tener en cuenta es que debemos tener un UART configurado que tenga los mismos pines que usamos para programar el microcontrolador. Si estamos usando una nucleo esta configuración se hace por defecto al crear el proyecto. Las opciones recomendadas para el UART son las que se pueden observar en la siguiente figura.
+The first thing we have to take into account is that we must have a UART configured that has the same pins that we use to program the microcontroller. If we are using a Nucleo this configuration is done by default when creating the project. The recommended options for the UART are those that can be seen in the following figure.
 
 ![printf_tuto_7](https://user-images.githubusercontent.com/58437819/204689404-5ddc9f6a-fbba-41e9-beb9-e0bd051d1e14.png)
 
-Una vez tenemos el ioc correctamente tan solo tendremos que generar código.
+Once we have the ioc correctly we will only have to generate code.
 
-Para lograr enviar los mensajes por UART deberemos sobreescribir la funcion `_write()` de la libreria estandard de C.
+In order to send the messages by UART we will have to overwrite the `_write()` function of the standard C library.
 
-Para ello añadiremos el siguiente código en el "_User code 4_" del archivo `main.cpp`:
+To do this we will add the following code in the "_User code 4_" of the `main.cpp` file:
 
 ```cpp
 #ifdef __cplusplus
@@ -44,46 +46,45 @@ int _write(int file, char *ptr, int len)
 #endif
 ```
 
-## Parte 2
+## Part 2
 
-Para preparar una consola capaz de recibir datos a traves de UART es tan simple como seguir los siguientes pasos:
+To prepare a console capable of receiving data through UART is as simple as following the steps below:
 
+1. The first thing we have to do is to connect the microcontroller to our computer.
 
-1. Lo primero que tenemos que hacer es conectar el microcontrolador a nuestro ordenador.
+2. Then we open the STM32CubeIDE.
 
-2. Seguidamente abrimos el STM32CubeIDE.
+3. We select the project in which we want to use `printf`.
 
-3. Seleccionamos el proyecto en el que queremos utilizar `printf`.
-
-4. Ahora debemos hacer click en _Open Console_ y seleccionar _3 Command Shell Console_ como se puede ver en la siguiente figura.
+4. Now we must click on _Open Console_ and select _3 Command Shell Console_ as you can see in the following figure.
 
 ![printf_tuto_1](https://user-images.githubusercontent.com/58437819/204686972-39ed5690-c189-4aae-afe3-45b9d6c5d32b.png)
 
-5. A continuación debemos selecionar las opciones que se ven en la siguiente figura y clickar en _New_.
+5. Next we must select the options shown in the following figure and click on _New_.
 
 ![printf_tuto_2](https://user-images.githubusercontent.com/58437819/204687116-4b12a345-77ab-48c8-ae8d-b9ed2415c6a9.png)
 
-6. Rellenaremos todos los datos como se puede ver en la siguiente figura. El nombre se recomienda que sea lo más descriptible posible como se muestra. El serial port que debes seleccionar seguramente se llame igual que el de la figura, tambien es posible que se llame `/dev/ttyUSBx` o `/dev/ttyACMx` donde las x deben ser substituidas por el número correspondiente. Para que te salgan los serial port debes tener conectado el microcontrolador. Una forma de ver cual es el tuyo en tu caso es utilizando el siguiente comando en una terminal de linux `ls /dev/tty*` teniendo el micro conectado y sin conectar, de esta forma observando cual es el que varia podrás saber cual es el tuyo. El baud rate y el resto de opciones deben ser exactamente las mismas que el que use el UART del microcontralador.
+6. Fill in all the data as shown in the following figure. The name is recommended to be as descriptive as possible as shown. The serial port that you must select will probably be called the same as the one in the figure, it is also possible that it is called `/dev/ttyUSBx` or `/dev/ttyACMx` where the x's must be replaced by the corresponding number. To get the serial port you must have the microcontroller connected. One way to see which one is yours in your case is to use the following command in a linux terminal `ls /dev/tty*` with the microcontroller connected and not connected, in this way observing which one is the one that varies you will know which one is yours. The baud rate and the rest of the options must be exactly the same as the one used by the UART of the microcontroller.
 
 ![printf_tuto_3](https://user-images.githubusercontent.com/58437819/204687965-99ac16cd-4549-4c1d-b8b7-68da9e2b0095.png)
 
-7. Una vez todo acabado le damos a terminar y aceptar. A continuación la consola se abra creada y la prodremos seleccionar como se ve en la siguiente imagen, si queremos anclar esta consola para que siempre este visible deberemos hacer click en el icono que hay a la izquierda del de seleccionar la consola.
+7. Once everything finished we give to finish and accept. Next the console will be created and we will be able to select it as it is seen in the following image, if we want to anchor this console so that always this visible we will have to click in the icon that there is to the left of the one to select the console.
 
 ![printf_tuto_4](https://user-images.githubusercontent.com/58437819/204688494-42781f18-c0c9-4be2-9f49-8986319eba41.png)
 
-8. Finalmente si todo ha ido bien deberiamos ver la consola con el mensaje _CONNECTED_
+8. Finally if everything went well you should see the console with the message _CONNECTED_.
 
 ![printf_tuto_5](https://user-images.githubusercontent.com/58437819/204688744-16b453e2-a924-4dc1-9de7-76a5518842ba.png)
 
-## Conclusión
+## Conclusion
 
-Como habreis visto es relativamente sencillo congigurarlo todo y la recomensa es grande. Los `printf` habren un mundo de posibilidades a la hora de hacer testing inimaginable sin estos. Suponen una forma muy fiable de recibir feedback de lo que esta sucediendo.
+As you may have seen it is relatively simple to set everything up and the reward is great. The `printf` opens up a world of testing possibilities unimaginable without it. It is a very reliable way to receive feedback on what is happening.
 
-Si habeis seguido todos los pasos ya podreis escribir vuestro primer programa que haga uso de esta función. El más sencillo posible es enviar un Hola Mundo!.
+If you have followed all the steps you can now write your first program that makes use of this function. The simplest possible one is to send a Hola Mundo!
 ```cpp
 printf("Hola Mundo!")
 ```
-Cuando se ejecute este programa podreis observar en vuestra consola (aseguraros que teneis seleccionada la que acabamos de crear) el mensaje.
+When this program is executed you will be able to see in your console (make sure you have selected the one we have just created) the message.
 
 ![printf_tuto_6](https://user-images.githubusercontent.com/58437819/204691259-ff46f19a-a937-4c91-b158-c7947a759841.png)
 
