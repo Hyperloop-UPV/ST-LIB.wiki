@@ -9,10 +9,40 @@ Hacer que el `printf` funcione en nuestro ordenador es más complejo de lo que p
 # Tutorial
 
 El siguiente tutorial se divide en dos partes. 
-* En la primera se explica como preparar una consola del STM32CubeIDE para que pueda recibir y mostrar los mensajes.
-* En la segunda se explica el código que hace falta para que la función `printf` mande los mensajes por UART
+* En la primera se explica el código que hace falta para que la función `printf` mande los mensajes por UART
+* En la segunda se explica como preparar una consola del STM32CubeIDE para que pueda recibir y mostrar los mensajes.
 
 ## Parte 1
+
+En esta parte veremos como configurar el el UART y el código que debemos añadir para hacer que los mensajes se manden por UART.
+
+Lo primero que tenemos que tener en cuenta es que debemos tener un UART configurado que tenga los mismos pines que usamos para programar el microcontrolador. Si estamos usando una nucleo esta configuración se hace por defecto al crear el proyecto. Las opciones recomendadas para el UART son las que se pueden observar en la siguiente figura.
+
+![printf_tuto_7](https://user-images.githubusercontent.com/58437819/204689404-5ddc9f6a-fbba-41e9-beb9-e0bd051d1e14.png)
+
+Una vez tenemos el ioc correctamente tan solo tendremos que generar código.
+
+Para lograr enviar los mensajes por UART deberemos sobreescribir la funcion `_write()` de la libreria estandard de C.
+
+Para ello añadiremos el siguiente código en el "_User code 4_" del archivo `main.cpp`:
+
+```cpp
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int _write(int file, char *ptr, int len)
+{
+    HAL_UART_Transmit(&huart3, (uint8_t*)ptr, len, 1000);
+    return len;
+}
+
+#ifdef __cplusplus
+}
+#endif
+```
+
+## Parte 2
 
 Para preparar una consola capaz de recibir datos a traves de UART es tan simple como seguir los siguientes pasos:
 
