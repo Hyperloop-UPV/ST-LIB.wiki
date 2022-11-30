@@ -75,7 +75,7 @@ To prepare a console capable of receiving data through UART is as simple as foll
 
 ![printf_tuto_5](https://user-images.githubusercontent.com/58437819/204688744-16b453e2-a924-4dc1-9de7-76a5518842ba.png)
 
-## Conclusion
+# Conclusion
 
 As you may have seen it is relatively simple to set everything up and the reward is great. The `printf` opens up a world of testing possibilities unimaginable without it. It is a very reliable way to receive feedback on what is happening.
 
