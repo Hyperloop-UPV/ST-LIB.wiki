@@ -15,11 +15,11 @@ Where:
 
 It contains 3 methods:
 
-- convert() which returns the converted value ready to be sent
+- convert(): returns the converted value ready to be sent
 
-- load() which receives the new value received as a parameter, performs the inverse conversion and stores the converted value in the lvalue stored at source
+- load(): receives the new value received as a parameter, performs the inverse conversion and stores the converted value at source
 
-- size() which returns the size in bytes that the cast_type needs to be stored
+- size(): returns the size in bytes that the cast_type needs to be stored
 
 A real use case might be the following:
 ```cpp
@@ -27,7 +27,7 @@ double speed = 5.43;
 double factor = 100;
 using cast_type = uint16_t
 uint16_t variable_to_be_sent;
-PacketValue speed_packet_value = PacketValue<cast_type>(&speed,factor);
+PacketValue speed_packet_value = PacketValue<cast_type>(&speed, factor);
 variable_to_be_sent = speed_packet_value.convert();   //Now variable_to_be_sent contains 543
 uint16_t speed_received = 704;
 speed_packet_value.load(speed_received); //Now speed contains 7.04
