@@ -11,7 +11,7 @@ Where:
 
 - The source is a double pointer that stores the reference of the value that will store the data sent or received.
 
-- The factor is a number that will multiply the rvalue contained in the source before casting it to the cast_type, this is used to maintain precision in floating point numbers while mainting the bit rate required to transmit the data at minimum. Similary when a new value is stored it is also divided by the factor
+- The factor multiplies the received value contained in the source before casting it to the cast_type. This is used to maintain precision in floating point numbers while minimizing the bit rate. Similarly when a new value is stored it is also divided by the factor.
 
 It contains 3 methods:
 
@@ -37,11 +37,11 @@ size_t size_of_variable = speed_packet_value.size() //returns sizeof(cast_type) 
 
 # Packet
 
-Packet is a class with the aim of automating the creation for a union-like buffer, a buffer with zero aligment between data of different types where each of the elements can be accesed individually while still being able to manipualate the buffer as a whole. 
+The Packet class automates the creation of a union-like buffer. A union buffer is a buffer with zero aligment between data of different types, where each of the elements can be accesed individually while still being able to manipualate the buffer as a whole. 
 
 It can be seen as a special type of LinkedList of PacketValues. 
 
-Each of the Packets contains an id value ,by now is a two bytes length unsigned integer, which is used to identify the Packet from both ends of the communication protocol.
+Each of the Packets contains an id value. By now it is a two bytes length unsigned integer, which is used to identify the Packet from both ends of the communication protocol.
 
 A packet is contructed the following way:
 
@@ -49,7 +49,7 @@ A packet is contructed the following way:
 
 Packets have two main functionalities:
 
-- Being built: A packet can be built by calling the build() method over it, when a packet is built it performs convert() on all of its PacketValues and copies all of its converted values on a mallocated eigth bit unsigned integer buffer which is returned by the build() method. 
+- Being built: A packet can be built by calling the build() method over it. When a packet is built it performs convert() on all of its PacketValues. Then copies all of its converted values on a memory allocated eight bit unsigned integer buffer which is returned by the build() method. 
 
     This buffer is stored by the packet and can be obtained without building the packet again by accesing the instance variable _buffer_.
 
