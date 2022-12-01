@@ -1,6 +1,6 @@
 In this section the usage of all communication related features will be explained.
 # PacketValue
-PacketValue is a class with the aim of encapsulating the conversion procedure of a value such that is ready to be sent.
+PacketValue is a class that encapsulates the conversion procedure of a value so it is ready to be sent.
 It works the following way:
 
 ![PacketValue](https://user-images.githubusercontent.com/24866863/204168308-f5802244-b934-4647-9f98-541e05cf41e2.png)
