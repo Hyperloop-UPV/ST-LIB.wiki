@@ -99,7 +99,7 @@ Como minimo un pull request debe contener el punto 1 y 3. Dependiendo de la comp
 
 Existen dos tipos de pull request, los normales y los draft pull request. Los primeros en cuanto son publicados pasan a la espera de ser revisados y aprobados. Los segundos son interesantes porque sirven para cuando la rama aun esta en desarrollo o le faltan por pasar los tests pero quieres que otros desarrolladores las puedan ir revisando para recivir feedback sin que puede ser aceptada hasta que lo indiques. El tipo de pull request se puede elegir dandole a la flecha al lado de la opcion de crear el pull request.
 
-![image](https://user-images.githubusercontent.com/58437819/206154312-c1b2ffa5-9fe0-4df2-adc4-1691eeeabafd.png)
+![image](https://user-images.githubusercontent.com/58437819/206160037-1053e1af-7f6e-4552-ad5c-ea7704285bfe.png)
 
 Antes de crear el pull request es tambien **importante** añadir como reviewers y assignees a todos los desarrolladores para que el bot de Slack los notifique. También debes añadir las labels y la milestones correspondientes.
 
