@@ -145,7 +145,7 @@ La wiki esta cada vez teniendo más importancia pues sirve como guia de uso y pa
 
 Por ello deberas aprender a usar esta herramienta que nos fácilita github. La wiki esta formada a base de páginas. Incluso el footer y la barra lateral son páginas, y como toda pagina se pueden modificar.
 
-Las páginas se escribe y estructuran usando `markdown` que es un lenguage sencillo que te permite dar formato a texto usando texto plano. Conocer los aspectos básicos de `markdown` es clave para poder escribir paginas para la wiki, por ello se recomienda seguir la guia oficial de github (o cualquier otra) a la que se puede acceder a traves del siguiente [enlace](https://docs.github.com/es/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github).
+Las páginas se escribe y estructuran usando `markdown` que es un lenguage sencillo que te permite dar formato a texto usando texto plano. Conocer los aspectos básicos de `markdown` es clave para poder escribir paginas para la wiki, por ello se recomienda seguir la guia oficial de github (o cualquier otra) a la que se puede acceder a traves del siguiente [enlace](https://docs.github.com/es/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github) para poder escribir lo mejor posible las páginas de la wiki.
 
 A parte de dar formato al texto `markdown` tambien permite crear gráficos como el diagrama de las ramas de git que habreis visto más arriba o añadir código con hightlight de la sintaxis entre muchas otras cosas.
 
