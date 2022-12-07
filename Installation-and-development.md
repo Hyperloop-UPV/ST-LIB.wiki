@@ -50,13 +50,13 @@ Trello es una herrmienta online, aunque se puede descargar como aplicación, que
 
 Se puede acceder a traves del siguiente [enlace](https://trello.com/). Una vez dentro tan solo deberas registrate y solicitar acceso al trello de equipo.
 
-***
 # Github flow
 
-Hay tres aspectos imporantes en el uso de nuestro repositorio. La primera y más importante es nuestra organizacion de las ramas y funcionamiento de los pull request, las issues y la wiki del repo. A continuación se explicaran estos tres aspectos.
+Antes de empezar a desarrollar es importante que conozcas cual es nuestra metodologia a la hora de usar git y github.
+Hay tres aspectos imporantes en el uso de nuestro repositorio. La primera y más importante es nuestra organizacion de las ramas y funcionamiento de los pull request, otros aspectos importantes son las issues y la wiki del repo. A continuación se explicaran estos tres aspectos.
 
 ## Ramas y pull requests
-Antes de empezar a desarrollar es importante que conozcas cual es nuestra metodologia a la hora de usar git y github. Seguimos un gitflow relativamente standard. La rama `main` representa el release estable actual, de esta rama parte la rama `development` que representa la versión de desarrollo estable actual, a su vez de esta parten dos ramas más (alemenos por ahora) que son `HALAL` y `STLIB_LOW`. Estas dos ramas reprensentan el estado actual de desarrollo. 
+ Seguimos un gitflow relativamente standard. La rama `main` representa el release estable actual, de esta rama parte la rama `development` que representa la versión de desarrollo estable actual, a su vez de esta parten dos ramas más (alemenos por ahora) que son `HALAL` y `STLIB_LOW`. Estas dos ramas reprensentan el estado actual de desarrollo. 
 
 Estas son las ramas principales del repositorio. Estas ramas se encuentran protegidas y solo se les puede hacer merge a traves de pull request y estas deben ser aceptadas por almenos dos desarrolladores distintos al que ha desarrollado el código a mergear. De esta forma nos aseguramos que el código que se va a subir es código de cálidad.
 
@@ -86,9 +86,28 @@ gitGraph
         checkout main
         merge development
 ```
+Una vez terminemos de desarrollar la caracteristica en la rama correspondiente debemos hacer un pull request para poder subir este código a la rama principal correspondiente, por ejemplo si estubieses haciendo el servicio de la memoria flash como en el ejemplo anterior harias pull request de `features/Flash -> HALAL`.
 
+Los pull request deben seguir una estructura estandard para facilitar la interpretación de estos. Pueden contener los siguientes puntos:
 
+1. Explicación de la caracteristica
+2. Ejemplos de uso
+3. Tests que se han pasado
+4. Notas y/o advertencias
 
+Como minimo un pull request debe contener el punto 1 y 3. Dependiendo de la complejidad de la caracteristica será muy recomendable añadir ejemplos de uso. Como ejemplo de pull request minimo (explicacion y tests) se puede ver en el siguiente [enlace](https://github.com/HyperloopUPV-H8/ST-LIB/pull/65) (el apartado documentacion y error handler en este caso contarian como parte de la explicación aunque no es necesario añadirlo).
+
+Existen dos tipos de pull request, los normales y los draft pull request. Los primeros en cuanto son publicados pasan a la espera de ser revisados y aprobados. Los segundos son interesantes porque sirven para cuando la rama aun esta en desarrollo o le faltan por pasar los tests pero quieres que otros desarrolladores las puedan ir revisando para recivir feedback sin que puede ser aceptada hasta que lo indiques. El tipo de pull request se puede elegir dandole a la flecha al lado de la opcion de crear el pull request.
+
+![image](https://user-images.githubusercontent.com/58437819/206154312-c1b2ffa5-9fe0-4df2-adc4-1691eeeabafd.png)
+
+Antes de crear el pull request es tambien **importante** añadir como reviewers y assignees a todos los desarrolladores para que el bot de Slack los notifique. También debes añadir las labels y la milestones correspondientes.
+
+Una vez tu pull request haya sido aceptado ya podras hacer merge. Finalmente si no se trataba de una caracteristica muy importante es recomendable borrar la rama.
+
+## Issues
+
+Las issues son un aspecto importante en el desarrollo
 ***
 
 
