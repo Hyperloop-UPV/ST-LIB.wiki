@@ -53,7 +53,19 @@ Se puede acceder a traves del siguiente [enlace](https://trello.com/). Una vez d
 ***
 # Github flow
 
-Antes de empezar a desarrollar es importante que conozcas cual es nuestra metodologia a la hora de usar git y github. Seguimos un gitflow relativamente standard. La rama main representa el release estable actual, de esta rama parte la rama development que representa la versión de desarrollo estable actual, a su vez de esta parten dos ramas más que son HALAL y STLIB_LOW
+Antes de empezar a desarrollar es importante que conozcas cual es nuestra metodologia a la hora de usar git y github. Seguimos un gitflow relativamente standard. La rama `main` representa el release estable actual, de esta rama parte la rama `development` que representa la versión de desarrollo estable actual, a su vez de esta parten dos ramas más (alemenos por ahora) que son `HALAL` y `STLIB_LOW`. Estas dos ramas reprensentan el estado actual de desarrollo. 
+
+Estas son las ramas principales del repositorio. Estas ramas se encuentran protegidas y solo se les puede hacer merge a traves de pull request y estas deben ser aceptadas por almenos dos desarrolladores distintos al que ha desarrollado el código a mergear. De esta forma nos aseguramos que el código que se va a subir es código de cálidad.
+
+Todas las nuevas caracteristicas nuevas que se quieran implementar deben partir o bien de la rama `HALAL` o de la rama `STLIB_LOW`. Las ramas deben reprensentar caracteristicas concretas y de tamaño pequeño o mediano. Si una tarea es compleja y requiere mucho código se debe repartir en varias ramas. Estas ramas deben seguir la siguiente convencion de nombre: `features/<feture-name>` por ejemplo `features/ADC_Service`.
+
+```mermaid
+gitGraph
+       branch development
+       branch HALAL
+       commi
+       branch STLIB_LOW
+```
 
 
 ***
