@@ -149,4 +149,7 @@ Pages are written and structured using `markdown` which is a simple markup langu
 
 Apart from formatting the `markdown` text it also allows you to create graphics like the git branches diagram you have seen above or add code with syntax hightlight among many other things.
 
+# Trello usage
+
+El trello es un aspecto importante a la hora de desarrollar la ST-LIB. Esta herramienta nos permite mantenernos organizados y mantener un registro de las tareas que hemos, estamos o vamos a realizar.
 
