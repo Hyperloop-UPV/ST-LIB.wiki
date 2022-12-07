@@ -108,10 +108,12 @@ Una vez tu pull request haya sido aceptado ya podras hacer merge. Finalmente si 
 ## Issues
 
 Las issues son un aspecto importante en el desarrollo
-***
 
+## WIKI
 
-## ❗ Do not upload your local config files ❗ 
+# Notas y comandos
+
+❗ Do not upload your local config files ❗ 
 Before you start developing, use this commands to tell git that you don't want to update the standard configuration files:
 
 ```git
