@@ -105,20 +105,20 @@ Antes de crear el pull request es tambien **importante** añadir como reviewers 
 
 Una vez tu pull request haya sido aceptado ya podras hacer merge. Finalmente si no se trataba de una caracteristica muy importante es recomendable borrar la rama.
 
-## Issues
+### Notas y comandos
 
-Las issues son un aspecto importante en el desarrollo
+| :warning: WARNING          |
+|:---------------------------|
+|❗ Do not upload your local config files ❗ |
 
-## WIKI
+A la hora de subir tu codigo al repositorio es importante que tengas en cuenta algunas cosas. La primera y más importante es que debes evitar subir los archivos locales de configuración del proyecto. Es decir no debes subir el contenido de `.cproject` entre otros.
 
-# Notas y comandos
-
-❗ Do not upload your local config files ❗ 
 Before you start developing, use this commands to tell git that you don't want to update the standard configuration files:
 
 ```git
 git update-index --skip-worktree .\.cproject
 git update-index --skip-worktree .\.settings\
+git update-index --skip-worktree .\.settings\language.settings.xml
 ```
 It may also be necesary to ignore other files, in this case it is as simple as using the same command but specifying the path to the folder or file that you want to ignore.
 
@@ -126,4 +126,27 @@ If you want to undo this, just do:
 ```git
 git update-index --no-skip-worktree .\.cproject
 git update-index --no-skip-worktree .\.settings\
+git update-index --no-skip-worktree .\.settings\language.settings.xml
 ```
+
+Si estas usando linux recuerda cambiar las `\` por `/`.
+
+## Issues
+
+Las issues son un aspecto importante en el desarrollo, estas nos permiten mantener un seguimiento de los problemas que se van encontrando en la libreria. Cualquiera que este usando nuestra libreria puede abrir un issue para notificar tanto de un problema como de una caracteristca que no esta y nos gustaria que estubiera.
+
+Las issues no tienen una estructura definida pero deben tener un titulo corto pero descriptivo y en el cuerpo de la issue debe estar explicada lo mas detalladamente posible.
+
+Tambien es importante asignar a los desarrolladores y añadir las etiquetas correspondientes. Un ejemplo de issue se puede ver en el siguiente [enlace](https://github.com/HyperloopUPV-H8/ST-LIB/issues/62)
+
+## WIKI
+
+La wiki esta cada vez teniendo más importancia pues sirve como guia de uso y para documentar la libreria. Uno de los objetivos de H8 es documentar todo el trabajo para poder transmir todo el conocimiento adquirido y esta opción de github nos aporta la posibilidad de realizarlo de una forma estructurada. Esto permite que el acceso a la información sea cómodo, fácil y rápido.
+
+Por ello deberas aprender a usar esta herramienta que nos fácilita github. La wiki esta formada a base de páginas. Incluso el footer y la barra lateral son páginas, y como toda pagina se pueden modificar.
+
+Las páginas se escribe y estructuran usando `markdown` que es un lenguage sencillo que te permite dar formato a texto usando texto plano. Conocer los aspectos básicos de `markdown` es clave para poder escribir paginas para la wiki, por ello se recomienda seguir la guia oficial de github (o cualquier otra) a la que se puede acceder a traves del siguiente [enlace](https://docs.github.com/es/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github).
+
+A parte de dar formato al texto `markdown` tambien permite crear gráficos como el diagrama de las ramas de git que habreis visto más arriba o añadir código con hightlight de la sintaxis entre muchas otras cosas.
+
+
