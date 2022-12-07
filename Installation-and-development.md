@@ -16,7 +16,7 @@ Git se puede descargar a través del siguiente [enlace](https://git-scm.com/down
 
 ## STM32CubeIDE
 
-Como IDE de desarrollo principal del código a más bajo nivel como por ejemplo la HALAL usamos STM32CubeIDE que es el IDE que proporciona ST para facilitar la programación de sus microcontroladoes. 
+Como IDE de desarrollo principal del código a más bajo nivel como por ejemplo la HALAL usamos STM32CubeIDE que es el IDE oficial que proporciona ST para facilitar la programación de sus microcontroladoes. 
 
 Usamos la siguiente versión:
 ```
