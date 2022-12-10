@@ -1,3 +1,58 @@
+# Getting started
+
+¿Que es la ST-LIB? es una libreria de utilidades para el microcontrolador STM32H7ZGT6 que simplifica y facilita su uso. Esta compuesta por varias partes, algunas de bajo nivel y otras de alto nivel. Estas partes son la HALAL (Hardware Abstaction Layer Abstraction Layer), la ST-LIB LOW y la ST-LIB en si misma. 
+
+## HALAL
+
+La HALAL es una capa por encima de la HAL oficial de ST para facilitar el uso de la misma. Además se encarga de de inciar todos los perifericos del micro y otras configuraciones.
+
+## ST-LIB LOW
+
+La ST-LIB LOW es una capa por encima de HALAL que utiliza los servicios que esta implementa para crear por ejemplo sensores, actuadores, etc. De esta forma abstraemos las complejidades intrinsicas de estos perifericos para que puedan se usados de forma simple.
+
+## ST-LIB
+
+La ST-LIB en si misma es una capa por encima de la ST-LIB LOW. La ST-LIB utiliza las clases implementadas por la capa anterior para crear las placas en su conjunto, integrando todos los periferico.
+
+
+Como puedes observar se trata de un proyecto complejo con varias capas, algunas dependientes del hardware en si mismo y otras totalmente independientes de esto. Por tanto necesitaras configurar varias herramientas y aprender algunas cosas antes de poder emepzar a desarrolar. A continuación se van a listar y explicar brevemente la mayoria de estas.
+
+# Sistema operativo
+
+El sistema operativo es la base de todo ordenador, nuestra herramienta principal. Aunque no es obligatorio tener ningun sistema operativo concreto se recomienda usar un sistema basado en linux, en concreto una distribución de Ubuntu estable. 
+
+Este sistema operativo a parte de ser más rápido y óptimo para el desarrollo de codigo en general viene con varias herramientas preinstaladas y se adapta mejor a nuestras necesidades.
+
+## Instalación
+
+Si ya eres usuario de un sistema linux o prefieres seguir usando windows por ahora puedes saltarte este paso.
+
+Si eres usuario de windows lo más recomendable es intalar Ubuntu en dual boot con windows. Esto es un proceso realmente simple para el que no necesitas saber nada previamente. 
+
+Para instalar Ubuntu puedes descargar la ISO desde el siguiente enlace [enlace](https://ubuntu.com/download/desktop). Se recomienda encarecidamente descargar una version estable con soporte a largo plazo etiquetadas en la pagina con el acronimo LTS.
+
+Una vez descargada la imagen del sistema operativo necesitaras flashear un usb con el espacio suficente con algun programa como Balena Etchet que puedes descargar desde el siguiente [enlace](https://www.balena.io/etcher/) disponible tanto para windows como para linux. Ten en cuenta que el usb se formateara al subir la imagen del sistema operativo.
+
+![image](https://user-images.githubusercontent.com/58437819/206839167-77b34ab7-bc62-41f4-a5c7-81bb6a86417c.png)
+
+
+El programa tiene una interfaz realmente sencilla, tan solo tendremos que seguir los pasos. Seleccionamos la imagen del sistema operativo que acabamos de descargar. Seguidamente elegiremos con cuidado el usb en el que queremos flashear la imagen. Le daremos a empezar, esperamos a que termine y listo.
+
+Una vez todo preparado deberas seguir los siguiente pasos:
+
+1. Apaga tu ordenador
+2. Conecta el usb al ordenador
+3. Enciende tu ordenador manteniendo simultanemaente la tecla para elegir medio de boot, en mi caso F10 aunque depende de cada ordenador. Las teclas comunes son ESC, F2, F10, F11, F12.
+4. Seleccionaremos la opcion en la que aparezca Ubuntu.
+5. Una vez dentro de ubuntu iremos rellenando toda la información que nos pida.
+6. Cuando llegues a las particiones del disco te saldra automaticamente todo preconfigurado para ser instalado en dual boot.
+7. Termina la instalación
+8. Apaga el ordenador
+9. Desconecta el USB
+10. Listo ya tienes Ubuntu instalado en paralelo a Windows. Ahora cada vez que enciendas el ordenador podrás elegir que sistema operativo quieres (esto se puede configurar).
+
+Si tienes algún problema en algún paso del proceso cualquier miembro del equipo de firmware estara encantado de ayudarte no dudes en pregutar.
+
 # Tools needed
 
 In order to start developing first you must install the necessary tools. The tools you need are the following:
