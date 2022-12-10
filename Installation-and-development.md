@@ -2,28 +2,28 @@
 
 ¿Que es la ST-LIB? es una libreria de utilidades para el microcontrolador STM32H7ZGT6 que simplifica y facilita su uso. Esta compuesta por varias partes, algunas de bajo nivel y otras de alto nivel. Estas partes son la HALAL (Hardware Abstaction Layer Abstraction Layer), la ST-LIB LOW y la ST-LIB en si misma. 
 
-## HALAL
+### HALAL
 
 La HALAL es una capa por encima de la HAL oficial de ST para facilitar el uso de la misma. Además se encarga de de inciar todos los perifericos del micro y otras configuraciones.
 
-## ST-LIB LOW
+### ST-LIB LOW
 
 La ST-LIB LOW es una capa por encima de HALAL que utiliza los servicios que esta implementa para crear por ejemplo sensores, actuadores, etc. De esta forma abstraemos las complejidades intrinsicas de estos perifericos para que puedan se usados de forma simple.
 
-## ST-LIB
+### ST-LIB
 
 La ST-LIB en si misma es una capa por encima de la ST-LIB LOW. La ST-LIB utiliza las clases implementadas por la capa anterior para crear las placas en su conjunto, integrando todos los periferico.
 
 
 Como puedes observar se trata de un proyecto complejo con varias capas, algunas dependientes del hardware en si mismo y otras totalmente independientes de esto. Por tanto necesitaras configurar varias herramientas y aprender algunas cosas antes de poder emepzar a desarrolar. A continuación se van a listar y explicar brevemente la mayoria de estas.
 
-# Sistema operativo
+## Sistema operativo
 
 El sistema operativo es la base de todo ordenador, nuestra herramienta principal. Aunque no es obligatorio tener ningun sistema operativo concreto se recomienda usar un sistema basado en linux, en concreto una distribución de Ubuntu estable. 
 
 Este sistema operativo a parte de ser más rápido y óptimo para el desarrollo de codigo en general viene con varias herramientas preinstaladas y se adapta mejor a nuestras necesidades.
 
-## Instalación
+### Instalación
 
 Si ya eres usuario de un sistema linux o prefieres seguir usando windows por ahora puedes saltarte este paso.
 
@@ -55,13 +55,15 @@ Si tienes algún problema en algún paso del proceso cualquier miembro del equip
 
 # Tools needed
 
-In order to start developing first you must install the necessary tools. The tools you need are the following:
+Es hora de ponernos manos a la obra con las herramientas necesarias. In order to start developing first you must install the necessary tools. The tools you need are the following:
 * Git
 * STM32CubeIDE
 * STM32CubeProgrammer
 * Visual Studio
 * Github
 * Trello
+
+Seguramente estas familiarizado con algunas de estas, a continuación se explicara muy brevemente como instalarlas, aprender a usarlas corre de vuestra parte. A darle caña!
 
 ## Git
 
@@ -206,5 +208,19 @@ Apart from formatting the `markdown` text it also allows you to create graphics 
 
 # Trello usage
 
-El trello es un aspecto importante a la hora de desarrollar la ST-LIB. Esta herramienta nos permite mantenernos organizados y mantener un registro de las tareas que hemos, estamos o vamos a realizar.
+El trello es un aspecto importante a la hora de desarrollar la ST-LIB. Esta herramienta nos permite mantenernos organizados y mantener un registro de las tareas que hemos, estamos o vamos a realizar. Esta herramienta es ampliemante conocida asi que seguramente aunque sea por encima conoceras como se usa asi que nos centraremos solo a como la usamos nosotros.
+
+Nuestro trello esta en constante evolución adaptandose constantemente a nuestras necesidades por eso es posible que la información a continuación este desactualizada en el momento que se este leyendo esto pero aun asi la idea de uso seguira siendo la misma.
+
+En el trello se encunetran todas las tareas que hay que ir realizando, estas tareas suelen ser las que van surguiendo en las reuniones y son asignadas a cada miembro por el responsable de firmware. Es decir no debes autoasignarte una tarea. 
+
+![image](https://user-images.githubusercontent.com/58437819/206840883-5b749899-d3d3-4f89-a1a1-e2162afdea04.png)
+
+El trello esta formado por varios apartados eso permite conocer en que estado se encuentra cada tarea individualmente a la vez que concer el estado general.
+
+El primer grupo de apartados que podemos observar es el TODO, por ahora, de HALAL, ST-LIB LOW y ST-LIB respectivamente. Estos TODO iran mutando a otros conforme vayan cambiando las tareas a realizar. En estos es donde se crean las tareas y donde se quedan hasta ser realizadas si son importantes o esenciales para el proyecto. Gracias a la automatización del trello las etiquetas se asignan automaticamente.
+
+El siguiente apartado es BLOCKED, en este apartado van todas las tareas que no son esenciales para el proyecto que estaria bien implementar si se tuviese el tiempo. Esto quiere decir que las tareas que se encuentran ahi puede que nunca lleguen a ser implementadas.
+
+A continuación encontramos WIP, en este apartado van las tareas que se estan desarrollando en ese momento. En TESTING van las tareas que ya han sido desarrolladas y estan en fase testing. En PULL REQUEST van las tareas que ya han pasado por las dos fases anteriores y esten en pull request a la espera de ser aceptadas. Finalmente cuando una tarea es acabada se añade a DONE donde se guardan todas las tareas finalizadas.
 
