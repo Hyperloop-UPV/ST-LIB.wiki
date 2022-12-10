@@ -227,4 +227,4 @@ Next we find WIP, in this section are the tasks that are being developed at that
 
 In this guide we have tried to collect all the basic information that a new library developer and member of the H8 firmware team needs to know in order to start collaborating with the project. Surely there is a lack of information that you will discover as you go deeper into this magical sub-subsystem. Now it is your responsibility to continue learning and continue investigating, who knows if you will be the next member to discover a tool that we had overlooked and get us out of trouble. Have in mind that it is very important to be proactive in all aspects so don't be afraid to do code reviews, write issues or contribute to the wiki.
 
-Remember that the world of firmware can be frustrating but the reward of seeing a vehicle levitate and move inside a vacuum tube thanks to your sweat and tears is an indescribable feeling.
+> Remember that the world of firmware can be frustrating but the reward of seeing a vehicle levitate and move inside a vacuum tube thanks to your sweat and tears is an indescribable feeling.
