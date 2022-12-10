@@ -224,3 +224,6 @@ El siguiente apartado es BLOCKED, en este apartado van todas las tareas que no s
 
 A continuación encontramos WIP, en este apartado van las tareas que se estan desarrollando en ese momento. En TESTING van las tareas que ya han sido desarrolladas y estan en fase testing. En PULL REQUEST van las tareas que ya han pasado por las dos fases anteriores y esten en pull request a la espera de ser aceptadas. Finalmente cuando una tarea es acabada se añade a DONE donde se guardan todas las tareas finalizadas.
 
+# Conclusion
+
+En esta guia se ha intentado recoger toda la información básica que necesita saber un nuevo desarrollador de la libreria y miembro del equipo de firmware de H8 para poder emepezar a colaborar con el proyecto. Seguramente falta información que iras descubriendo a medidas que vayas profundizando en este mágico sub-subsitema. Ahora es tu responsabilidad seguir aprendiendo y seguir investigando, quien sabe si seras tu el próximo miembro en descubrir una herramienta que habiamos pasado por alto y nos saque de un apuro. Recuerda que es muy importante ser proactivo en todos los aspectos asi que no tengas miedo de hacer code reviews, escribir issues o colaborar en la wiki.
