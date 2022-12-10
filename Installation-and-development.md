@@ -1,61 +1,60 @@
 # Getting started
 
-¿Que es la ST-LIB? es una libreria de utilidades para el microcontrolador STM32H7ZGT6 que simplifica y facilita su uso. Esta compuesta por varias partes, algunas de bajo nivel y otras de alto nivel. Estas partes son la HALAL (Hardware Abstaction Layer Abstraction Layer), la ST-LIB LOW y la ST-LIB en si misma. 
+What is the ST-LIB? is a utility library for the STM32H7ZGT6 microcontroller that makes it simple and easy to use. It is composed of several parts, some low level and others high level. These parts are the HALAL (Hardware Abstraction Layer Abstraction Layer), the ST-LIB LOW and the ST-LIB itself.
 
 ### HALAL
 
-La HALAL es una capa por encima de la HAL oficial de ST para facilitar el uso de la misma. Además se encarga de de inciar todos los perifericos del micro y otras configuraciones.
+The HALAL is a layer above the official ST HAL to make it easier to use. It is also responsible for starting all the micro peripherals and other configurations.
 
 ### ST-LIB LOW
 
-La ST-LIB LOW es una capa por encima de HALAL que utiliza los servicios que esta implementa para crear por ejemplo sensores, actuadores, etc. De esta forma abstraemos las complejidades intrinsicas de estos perifericos para que puedan se usados de forma simple.
+The ST-LIB LOW is a layer above HALAL that uses the services it implements to create, for example, sensors, actuators, etc. In this way we abstract the intrinsic complexities of these peripherals so that they can be used in a simple way.
 
 ### ST-LIB
 
-La ST-LIB en si misma es una capa por encima de la ST-LIB LOW. La ST-LIB utiliza las clases implementadas por la capa anterior para crear las placas en su conjunto, integrando todos los periferico.
+The ST-LIB itself is a layer above the ST-LIB LOW. The ST-LIB uses the classes implemented by the previous layer to create the boards as a whole, integrating all the peripherals.
 
+As you can see, it is a complex project with several layers, some dependent on the hardware itself and others totally independent of it. So you will need to set up various tools and learn a few things before you can start developing. Most of these will be listed and briefly explained below.
 
-Como puedes observar se trata de un proyecto complejo con varias capas, algunas dependientes del hardware en si mismo y otras totalmente independientes de esto. Por tanto necesitaras configurar varias herramientas y aprender algunas cosas antes de poder emepzar a desarrolar. A continuación se van a listar y explicar brevemente la mayoria de estas.
+## Operating system
 
-## Sistema operativo
+The operating system is the basis of every computer, our main tool. Although it is not mandatory to have any specific operating system, it is recommended to use a Linux-based system, specifically a stable Ubuntu distribution.
 
-El sistema operativo es la base de todo ordenador, nuestra herramienta principal. Aunque no es obligatorio tener ningun sistema operativo concreto se recomienda usar un sistema basado en linux, en concreto una distribución de Ubuntu estable. 
+This operating system, apart from being faster and optimal for code development in general, comes with several pre-installed tools and is better suited to our needs.
 
-Este sistema operativo a parte de ser más rápido y óptimo para el desarrollo de codigo en general viene con varias herramientas preinstaladas y se adapta mejor a nuestras necesidades.
+### Installation
 
-### Instalación
+If you are already a linux user or prefer to continue using windows for now you can skip this step.
 
-Si ya eres usuario de un sistema linux o prefieres seguir usando windows por ahora puedes saltarte este paso.
+If you are a Windows user, it is best to install Ubuntu in dual boot with Windows. This is a really simple process for which you do not need to know anything beforehand.
 
-Si eres usuario de windows lo más recomendable es intalar Ubuntu en dual boot con windows. Esto es un proceso realmente simple para el que no necesitas saber nada previamente. 
+To install Ubuntu you can download the ISO from the following link [link](https://ubuntu.com/download/desktop). It is strongly recommended to download a stable version with long-term support labeled on the page with the acronym LTS.
 
-Para instalar Ubuntu puedes descargar la ISO desde el siguiente enlace [enlace](https://ubuntu.com/download/desktop). Se recomienda encarecidamente descargar una version estable con soporte a largo plazo etiquetadas en la pagina con el acronimo LTS.
-
-Una vez descargada la imagen del sistema operativo necesitaras flashear un usb con el espacio suficente con algun programa como Balena Etchet que puedes descargar desde el siguiente [enlace](https://www.balena.io/etcher/) disponible tanto para windows como para linux. Ten en cuenta que el usb se formateara al subir la imagen del sistema operativo.
+Once the operating system image has been downloaded, you will need to flash a usb with enough space with a program like Balena Etcher that you can download from the following [link](https://www.balena.io/etcher/) available for both windows and for linux. Keep in mind that the usb will be formatted when uploading the operating system image.
 
 ![image](https://user-images.githubusercontent.com/58437819/206839167-77b34ab7-bc62-41f4-a5c7-81bb6a86417c.png)
 
 
-El programa tiene una interfaz realmente sencilla, tan solo tendremos que seguir los pasos. Seleccionamos la imagen del sistema operativo que acabamos de descargar. Seguidamente elegiremos con cuidado el usb en el que queremos flashear la imagen. Le daremos a empezar, esperamos a que termine y listo.
+The program has a really simple interface, we just have to follow the steps. We select the operating system image that we just downloaded. Next we will carefully choose the usb in which we want to flash the image. We will press start and wait for it to finish and that's it.
 
-Una vez todo preparado deberas seguir los siguiente pasos:
+Once everything is ready, you must follow the following steps:
 
-1. Apaga tu ordenador
-2. Conecta el usb al ordenador
-3. Enciende tu ordenador manteniendo simultanemaente la tecla para elegir medio de boot, en mi caso F10 aunque depende de cada ordenador. Las teclas comunes son ESC, F2, F10, F11, F12.
-4. Seleccionaremos la opcion en la que aparezca Ubuntu.
-5. Una vez dentro de ubuntu iremos rellenando toda la información que nos pida.
-6. Cuando llegues a las particiones del disco te saldra automaticamente todo preconfigurado para ser instalado en dual boot.
-7. Termina la instalación
-8. Apaga el ordenador
-9. Desconecta el USB
-10. Listo ya tienes Ubuntu instalado en paralelo a Windows. Ahora cada vez que enciendas el ordenador podrás elegir que sistema operativo quieres (esto se puede configurar).
+1. Turn off your computer
+2. Connect the USB to the computer
+3. Turn on your computer by simultaneously holding the key to choose boot medium, normally F10 although it depends on each computer. Common keys are ESC, F2, F10, F11, F12.
+4. We will select the option in which Ubuntu appears.
+5. Once inside ubuntu we will fill in all the information that it asks for.
+6. When you get to the disk partitions, everything will automatically come out preconfigured to be installed in dual boot.
+7. Finish the installation
+8. Turn off the computer
+9. Disconnect the USB
+10. Ready you already have Ubuntu installed in parallel to Windows. Now every time you turn on the computer you can choose which operating system you want (this can be configured).
 
-Si tienes algún problema en algún paso del proceso cualquier miembro del equipo de firmware estara encantado de ayudarte no dudes en pregutar.
+If you have a problem in any step of the process, any member of the firmware team will be happy to help you, do not hesitate to ask.
 
 # Tools needed
 
-Es hora de ponernos manos a la obra con las herramientas necesarias. In order to start developing first you must install the necessary tools. The tools you need are the following:
+It is time to get down to work with the necessary tools. In order to start developing first you must install the necessary tools. The tools you need are the following:
 * Git
 * STM32CubeIDE
 * STM32CubeProgrammer
@@ -208,22 +207,24 @@ Apart from formatting the `markdown` text it also allows you to create graphics 
 
 # Trello usage
 
-El trello es un aspecto importante a la hora de desarrollar la ST-LIB. Esta herramienta nos permite mantenernos organizados y mantener un registro de las tareas que hemos, estamos o vamos a realizar. Esta herramienta es ampliemante conocida asi que seguramente aunque sea por encima conoceras como se usa asi que nos centraremos solo a como la usamos nosotros.
+Trello is an important aspect when developing the ST-LIB. This tool allows us to stay organized and keep track of the tasks that we have, are or are going to do. This tool is widely known, so you probably know how it is used so we will focus only on how we use it.
 
-Nuestro trello esta en constante evolución adaptandose constantemente a nuestras necesidades por eso es posible que la información a continuación este desactualizada en el momento que se este leyendo esto pero aun asi la idea de uso seguira siendo la misma.
+Our Trello is constantly evolving, constantly adapting to our needs, so it is possible that the information below is outdated at the time you are reading this, but even so, the idea of use will remain the same.
 
-En el trello se encunetran todas las tareas que hay que ir realizando, estas tareas suelen ser las que van surguiendo en las reuniones y son asignadas a cada miembro por el responsable de firmware. Es decir no debes autoasignarte una tarea. 
+In the trello you can find all the tasks that have to be carried out, these tasks are usually the ones that come up in the meetings and are assigned to each member by the firmware manager. In other words, you should not assign yourself a task.
 
 ![image](https://user-images.githubusercontent.com/58437819/206840883-5b749899-d3d3-4f89-a1a1-e2162afdea04.png)
 
-El trello esta formado por varios apartados eso permite conocer en que estado se encuentra cada tarea individualmente a la vez que concer el estado general.
+Trello is made up of several sections that allow you to know the status of each task individually as well as the general status.
 
-El primer grupo de apartados que podemos observar es el TODO, por ahora, de HALAL, ST-LIB LOW y ST-LIB respectivamente. Estos TODO iran mutando a otros conforme vayan cambiando las tareas a realizar. En estos es donde se crean las tareas y donde se quedan hasta ser realizadas si son importantes o esenciales para el proyecto. Gracias a la automatización del trello las etiquetas se asignan automaticamente.
+The first group of sections that we can observe is TODO:, HALAL, ST-LIB LOW and ST-LIB respectively. These ALL will mutate to others as the tasks to be carried out change. These are where the tasks are created and where they stay until they are done if they are important or essential to the project. Thanks to the Trello automation the labels are assigned automatically.
 
-El siguiente apartado es BLOCKED, en este apartado van todas las tareas que no son esenciales para el proyecto que estaria bien implementar si se tuviese el tiempo. Esto quiere decir que las tareas que se encuentran ahi puede que nunca lleguen a ser implementadas.
+The next section is BLOCKED, in this section are all the tasks that are not essential for the project that would be good to implement if you had the time. This means that the tasks that are there may never be implemented.
 
-A continuación encontramos WIP, en este apartado van las tareas que se estan desarrollando en ese momento. En TESTING van las tareas que ya han sido desarrolladas y estan en fase testing. En PULL REQUEST van las tareas que ya han pasado por las dos fases anteriores y esten en pull request a la espera de ser aceptadas. Finalmente cuando una tarea es acabada se añade a DONE donde se guardan todas las tareas finalizadas.
+Next we find WIP, in this section are the tasks that are being developed at that moment. In TESTING are the tasks that have already been developed and are in the testing phase. In PULL REQUEST go the tasks that have already gone through the two previous phases and are in pull request waiting to be accepted. Finally, when a task is finished, it is added to DONE where all completed tasks are saved.
 
 # Conclusion
 
-En esta guia se ha intentado recoger toda la información básica que necesita saber un nuevo desarrollador de la libreria y miembro del equipo de firmware de H8 para poder emepezar a colaborar con el proyecto. Seguramente falta información que iras descubriendo a medidas que vayas profundizando en este mágico sub-subsitema. Ahora es tu responsabilidad seguir aprendiendo y seguir investigando, quien sabe si seras tu el próximo miembro en descubrir una herramienta que habiamos pasado por alto y nos saque de un apuro. Recuerda que es muy importante ser proactivo en todos los aspectos asi que no tengas miedo de hacer code reviews, escribir issues o colaborar en la wiki.
+In this guide we have tried to collect all the basic information that a new library developer and member of the H8 firmware team needs to know in order to start collaborating with the project. Surely there is a lack of information that you will discover as you go deeper into this magical sub-subsystem. Now it is your responsibility to continue learning and continue investigating, who knows if you will be the next member to discover a tool that we had overlooked and get us out of trouble. Have in mind that it is very important to be proactive in all aspects so don't be afraid to do code reviews, write issues or contribute to the wiki.
+
+Remember that the world of firmware can be frustrating but the reward of seeing a vehicle levitate and move inside a vacuum tube thanks to your sweat and tears is an indescribable feeling.
