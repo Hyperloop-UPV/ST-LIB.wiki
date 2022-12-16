@@ -54,7 +54,16 @@ And the methods:
 
 Also, there are two aditional testing methods, that transform angle unitary ints to angle radian floats from one to the other. These are slow, and not intended to be used on continuous calculations, just for testing. These are q31_to_radian_f32 and radian_f32_to_q31. 
 
+# Math class
 
+Math is the abstraction class for the RotationComputer class. It tries to simplify the use of RotationComputer while losing the least efficiency possible. It also gives some additional new operations taking advantage of mathematical equalities with the existing operations of the CORDIC. The Math class uses the same units as the CORDIC, and add new units for valus higher than one. These units are binded to a few operations, and will be mentioned on those.
 
+This is the updated list of working methods:
+* `sin`: receives an angle and returns an unitary. Just calls CORDIC.
+* `cos`: works the same way as sin
+* `tg`: receives an angle and returns a tg value. tg values have an adjustable range, defined by the number of bits it uses for decimal precision on the constant TG_DECIMAL_BITS. On TG_DECIMAL_BITS 32 it works as an unitary, On TG_DECIMAL_BITS 16 (recomended) goes in the range (-65536,65535) and on lower values it gets less decimal precision and more range (x2 for each extra bit). The way it works is quite simple, it gets the cosine and sine from the CORDIC and divides the sine by the cosine, which results on the tangent. 
+* `phase` : receives the x and y coordinates and returns an angle. Just calls CORDIC.
+* `modulus` : receives the x and y coordinates and returns the modulus. To handle the problem of values higher than one it de-escales the x and y to give it to the CORDIC and re-scales it after. As it returns the modulus as unitary and can give a value as high as 1.4 it takes profit of the negative values to indicate when the value goes over one (modulus can only return positive values). To correctly read it, use uint instead of int. (Or handle it when its negative)
+* `atg` : receives a tg value and returns an angle. To see how tg values work, read `tg` just abode this. The calculations uses phase and the relation of x and y on tg returns to calculate the arctangent. Making multiple the arctangent of the tangent can accumulate some error, but properly gives around the same result if not spammed. 
 
-
+There are also fast methods to traduce from tg to unitary, and unitary to tg, that can be used between calculations without a noticeable increase on the computation time. 
