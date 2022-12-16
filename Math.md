@@ -47,7 +47,12 @@ The units are:
 And the methods:
 * cos: Cosine function. one Angle input, one unitary output. Works on all the int range.
 * sin: Sine function. one Angle input, one unitary output. Works on all the int range.
-* cos_and_sin: Cosine and Sine function. one Angle input, two unitary outputs.
+* cos_and_sin: Cosine and Sine function. one Angle input, two unitary outputs; first cosine then sine. Works on all the int range.
+* phase: Angle between (1,0) vector and input vector. Two coordinates x and y inputs (on unitary), one Angle output. Draws a vector between (0,0) and (x,y), and calculates its angle with (1,0). Works on all the ints range, but losses precisions on vectors with module near to 0 
+* modulus: Modulus of a given vector. Two coordinates x and y inputs (on unitary), one unitary output. If the unitary result its going near one it starts to fail, giving aberrant results. recommended to not surpass the 1 500 000 000 on any of the unitaries if using this method. 
+* phase_and_modulus: Phase and Modulus function. Two unitary (x and y) inputs, two outputs; first angle of phase, then unitary of modulus. Shares weaknesses with phase and modulus functions (separately)
+
+Also, there are two aditional testing methods, that transform angle unitary ints to angle radian floats from one to the other. These are slow, and not intended to be used on continuous calculations, just for testing. 
 
 
 
