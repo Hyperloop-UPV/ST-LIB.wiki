@@ -36,7 +36,7 @@ RotationComputer is the class that directly handles the CORDIC. Its structure is
 
 When the invocated method assures that the CORDIC is correctly configurated, it starts operating. A for loop inputs and outputs the values on the given memory pointers using the registers of the CORDIC. The memory bus handles these operations, so these are safe. When the loop has no values left to operate on the arrays, the method ends.
 
-An struct like this:
+An struct like this 
 `operation(int32_t *input1, int32_t *input2, int32_t *output1, int32_t *output2, int32_t size)`
 is what every method follows. Some of them have only one input or output, and each of them uses a different unit.
 
@@ -52,7 +52,7 @@ And the methods:
 * modulus: Modulus of a given vector. Two coordinates x and y inputs (on unitary), one unitary output. If the unitary result its going near one it starts to fail, giving aberrant results. recommended to not surpass the 1 500 000 000 on any of the unitaries if using this method. 
 * phase_and_modulus: Phase and Modulus function. Two unitary (x and y) inputs, two outputs; first angle of phase, then unitary of modulus. Shares weaknesses with phase and modulus functions (separately)
 
-Also, there are two aditional testing methods, that transform angle unitary ints to angle radian floats from one to the other. These are slow, and not intended to be used on continuous calculations, just for testing. 
+Also, there are two aditional testing methods, that transform angle unitary ints to angle radian floats from one to the other. These are slow, and not intended to be used on continuous calculations, just for testing. These are q31_to_radian_f32 and radian_f32_to_q31. 
 
 
 
