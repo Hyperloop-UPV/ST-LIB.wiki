@@ -11,17 +11,17 @@ As the libraries made to handle the CORDIC work directly on the registers, here 
 
 ### CSR 
 The CSR register lets you input the configuration and read it to know wheter or not the CORDIC is ready to calculate. Its a 32 bit register, and most of the bits have a different purpose. Here will be indicated, with masks and a little bit of abstraction, what does each bit do:
-* 0x0000000F: function bits. 0 is cosine, 1 sine, 2 phase, 3 modulus, 4 arctangent, 5 hcosine, 6 hsine, 7 harctangent, 8 natural logarithm and 9 square root. 
-* 0x000000F0: Precision bits. The amount of cycles the calculation will take, depending on the operation adding more would do nothing but add processing time. 
-* 0x00000700: Shifting bits. Putting any value but 0 would shift by that amount the input and output values to the right. This will let the CORDIC output values higher than one at the expense of the code needing to re shift to the left and losing some decimal precision. 
-* 0x00010000: Interrupt enabled. Lets the CORDIC make an interrupt when it completes the calculations. Useful on DMA situations.
-* 0x00020000: DMA read enable. Lets the CORDIC and DMA connect to read values from CORDIC. 
-* 0x00040000: DMA write enable. Lets the CORDIC and DMA connect to issue new operations without changing the configuration. 
-* 0x00080000: Amount of out arguments. 0 is 1 and one is 2. Depending on the operation the bit changes.
-* 0x00100000: Amount of in arguments. 0 is 1 and one is 2. Depending on the operation the bit changes.
-* 0x00200000: Half word use for in arguments. 0 uses a 32 bits word, and 1 uses a 16 bit word instead.
-* 0x00400000: Half word use for out arguments. 0 uses a 32 bits word, and 1 uses a 16 bit word instead.
-* 0x80000000: Ready flag. Only part of the register that is used on read and not on write (on normal use). Lets the microcontroller know if the CORDIC is ready to operate.
+* `0x0000000F`: function bits. 0 is cosine, 1 sine, 2 phase, 3 modulus, 4 arctangent, 5 hcosine, 6 hsine, 7 harctangent, 8 natural logarithm and 9 square root. 
+* `0x000000F0`: Precision bits. The amount of cycles the calculation will take, depending on the operation adding more would do nothing but add processing time. 
+* `0x00000700`: Shifting bits. Putting any value but 0 would shift by that amount the input and output values to the right. This will let the CORDIC output values higher than one at the expense of the code needing to re shift to the left and losing some decimal precision. 
+* `0x00010000`: Interrupt enabled. Lets the CORDIC make an interrupt when it completes the calculations. Useful on DMA situations.
+* `0x00020000`: DMA read enable. Lets the CORDIC and DMA connect to read values from CORDIC. 
+* `0x00040000`: DMA write enable. Lets the CORDIC and DMA connect to issue new operations without changing the configuration. 
+* `0x00080000`: Amount of out arguments. 0 is 1 and one is 2. Depending on the operation the bit changes.
+* `0x00100000`: Amount of in arguments. 0 is 1 and one is 2. Depending on the operation the bit changes.
+* `0x00200000`: Half word use for in arguments. 0 uses a 32 bits word, and 1 uses a 16 bit word instead.
+* `0x00400000`: Half word use for out arguments. 0 uses a 32 bits word, and 1 uses a 16 bit word instead.
+* `0x80000000`: Ready flag. Only part of the register that is used on read and not on write (on normal use). Lets the microcontroller know if the CORDIC is ready to operate.
 
 ### WDATA
 The WDATA register lets you input on the CORDIC the variables for the operation. Unless the operation has two in arguments (Amount of in arguments = 1) and each of them takes a full word (Half word use for inarguments value = 0), writting more than once would result in the first value being used, and the one after that being saved for the next operation. 
@@ -45,12 +45,12 @@ The units are:
 * unitary: Uses all the int ranges to go from [-1,1] values. Also used to represent one coordinate on a eucclidean space bounded on the -1,1 range. 
 
 And the methods:
-* cos: Cosine function. one Angle input, one unitary output. Works on all the int range.
-* sin: Sine function. one Angle input, one unitary output. Works on all the int range.
-* cos_and_sin: Cosine and Sine function. one Angle input, two unitary outputs; first cosine then sine. Works on all the int range.
-* phase: Angle between (1,0) vector and input vector. Two coordinates x and y inputs (on unitary), one Angle output. Draws a vector between (0,0) and (x,y), and calculates its angle with (1,0). Works on all the ints range, but losses precisions on vectors with module near to 0 
-* modulus: Modulus of a given vector. Two coordinates x and y inputs (on unitary), one unitary output. If the unitary result its going near one it starts to fail, giving aberrant results. recommended to not surpass the 1 500 000 000 on any of the unitaries if using this method. 
-* phase_and_modulus: Phase and Modulus function. Two unitary (x and y) inputs, two outputs; first angle of phase, then unitary of modulus. Shares weaknesses with phase and modulus functions (separately)
+* `cos`: Cosine function. one Angle input, one unitary output. Works on all the int range.
+* `sin`: Sine function. one Angle input, one unitary output. Works on all the int range.
+* `cos_and_sin`: Cosine and Sine function. one Angle input, two unitary outputs; first cosine then sine. Works on all the int range.
+* `phase`: Angle between (1,0) vector and input vector. Two coordinates x and y inputs (on unitary), one Angle output. Draws a vector between (0,0) and (x,y), and calculates its angle with (1,0). Works on all the ints range, but losses precisions on vectors with module near to 0 
+* `modulus`: Modulus of a given vector. Two coordinates x and y inputs (on unitary), one unitary output. If the unitary result its going near one it starts to fail, giving aberrant results. recommended to not surpass the 1 500 000 000 on any of the unitaries if using this method. 
+* `phase_and_modulus`: Phase and Modulus function. Two unitary (x and y) inputs, two outputs; first angle of phase, then unitary of modulus. Shares weaknesses with phase and modulus functions (separately)
 
 Also, there are two aditional testing methods, that transform angle unitary ints to angle radian floats from one to the other. These are slow, and not intended to be used on continuous calculations, just for testing. These are q31_to_radian_f32 and radian_f32_to_q31. 
 
