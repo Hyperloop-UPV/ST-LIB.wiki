@@ -8,6 +8,8 @@ At some point, it would have been good for all of us to be able to use the `prin
 
 To make `printf` work in our computer is more complex than it may seem because what we want is that `printf` writes in a terminal that is in a different computer to the one that is executing the code. To achieve this we have to make that `printf` can communicate with our computer, and to make it comfortable this must be through the own cable with which we programmed the microcontroller. This can be achieved using UART.
 
+To make the use of `printf` more comfortable and avoid having to configure it for each new project, a small extension has been added to the UART service to allow the use of printf with only two lines of code.
+
 # Tutorial
 
 The following tutorial is divided in two parts. 
@@ -17,35 +19,23 @@ The following tutorial is divided in two parts.
 ## Part 1 - Necessary code
 In this part we will see how to configure the UART and the code that we must add to make the messages be sent by UART.
 
-The first thing we have to take into account is that we must have a UART configured that has the same pins that we use to program the microcontroller. If we are using a Nucleo this configuration is done by default when creating the project. The recommended options for the UART are those that can be seen in the following figure.
-
-![printf_tuto_7](https://user-images.githubusercontent.com/58437819/204689404-5ddc9f6a-fbba-41e9-beb9-e0bd051d1e14.png)
-
-Once we have the ioc correctly we will only have to generate code.
-
-In order to send the messages by UART we will have to overwrite the `_write()` function of the standard C library.
-
-To do this we will add the following code in the "_User code 4_" of the `main.cpp` file:
+Para hacer funcionar los `printf` tan solo deberemos llamar a la funcion `set_up_printf` que se encargara de hacer todas las configuraciones necesarias.
 
 ```cpp
-#ifdef __cplusplus
-extern "C" {
-#endif
+  UART::set_up_printf(UART::uart3);
+  UART::start();
 
-int _write(int file, char *ptr, int len)
-{
-    HAL_UART_Transmit(&huart3, (uint8_t*)ptr, len, 1000);
-    return len;
-}
+  printf("123456789%s", endl);
+  fprintf(stderr, "Error xD!%s", endl);
+```
+### Nota
+| :warning: Disclaimer          |
+|:---------------------------|
+| Read the following warning    |
 
-#ifdef __cplusplus
-}
-#endif
-```
-Finally we must disable the output buffer in order to print the messages inmediatly. To do this we must add the following code to the _User code 1_ or in the _User code 2_:
-```cpp
-setvbuf(stdout, NULL, _IONBF, 0);
-```
+The `UART` used by default in nucleo porjects is `uart3`, this is the one that is connected to the programmer cable, which makes it very easy to use. However this has a big problem and that is that the boards are not going to use this `UART`, therefore you have to use `uart1` or `uart2`. If we tried to use the `uart3` on a board we would cause a short circuit, that's why this `UART` is not available by default in the runes, in case you want to use it for a nucleo it must be configured by hand. For this you just have to go to runes and copy and paste the code for the rest of the `UARTs` and change the pins to those of the `UART` in question.
+
+You have to be very careful not to upload code that uses `uart3` on a board, so it is recommended that you never use it. In other words, even when using a nucleo it is recommended to connect using a `UART -> USB` cable.
 ## Part 2 - Console configuration
 
 To prepare a console capable of receiving data through UART is as simple as following the steps below:
