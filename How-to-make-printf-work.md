@@ -28,7 +28,7 @@ Para hacer funcionar los `printf` tan solo deberemos llamar a la funcion `set_up
   printf("123456789%s", endl);
   fprintf(stderr, "Error xD!%s", endl);
 ```
-### Nota
+
 | :warning: Disclaimer          |
 |:---------------------------|
 | Read the following warning    |
