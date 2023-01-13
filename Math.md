@@ -71,6 +71,8 @@ There are also fast methods to traduce from tg to unitary, and unitary to tg, th
 
 ### Warnings and extra information 
 
+most methods have less than -+0.0004% error (the difference between given result / expected result is less than that %) on its worst, all of them but module, tg, and atg. The first shares this error in its prefered use case, but some values can send the % of error to the sky, so care while using. tg and atg have greater limitations on their error caused by their representation (simply put, more precission can be fit in their bits unless we make some sacrifices) 
+
 `tg`: 
 For the standart TG_DECIMAL_BITS, when the angle is in between of (89.99825155, 90.00174845) _(and (269.99825155, 270.00174845))_ it will return the max value instead of calculating it (to avoid division by 0), thus why **the maximun int value its saved as a special value for "infinite"**. The range of actual values narrows and the range of special value widens as we increase the TG_DECIMAL_BITS, so for 32 bits the range should be (45,135) (225,315) _//not tested_ 
 
