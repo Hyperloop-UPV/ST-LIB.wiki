@@ -81,13 +81,6 @@ For the standart TG_DECIMAL_BITS, when the angle is in between of (89.99825155, 
 One benchmark test on a stm H723ZG at 550 MHz that gone on a for around all possible int values (-2147483648,2147483647), having inside a % operation, two asignations, and a tg call needed around 101 minutes to process, so around 708740 tg calculations per second on practice is expected. 
 The code test was very simple:
 
-`  for(uint32_t i = 0; i < 2147483647*2-1; i = i + 1){`
-
-`	  itest = i;`
-
-`	  outputs[i%array_size] = Math::tg(i);`
-
-`}`
-![image](https://user-images.githubusercontent.com/116189892/212331729-31d94e44-9641-4428-a7ef-7fcbb0a41afc.png)
+![image](https://user-images.githubusercontent.com/116189892/212331836-e103c36e-0484-4ffb-86a3-d9994c6fdc79.png)
 
 Some samples of the calculations were taken to check if the values were actually the ones expected, and all of them gave positive results. 
