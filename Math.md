@@ -82,10 +82,12 @@ One benchmark test on a stm H723ZG at 550 MHz that gone on a for around all poss
 The code test was very simple:
 
 `  for(uint32_t i = 0; i < 2147483647*2-1; i = i + 1){`
+
 `	  itest = i;`
 
 `	  outputs[i%array_size] = Math::tg(i);`
 
 `}`
+![image](https://user-images.githubusercontent.com/116189892/212331729-31d94e44-9641-4428-a7ef-7fcbb0a41afc.png)
 
 Some samples of the calculations were taken to check if the values were actually the ones expected, and all of them gave positive results. 
