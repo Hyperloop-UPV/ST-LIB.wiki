@@ -68,7 +68,21 @@ This is the updated list of working methods:
 
 There are also fast methods to traduce from tg to unitary, and unitary to tg, that can be used between calculations without a noticeable increase on the computation time. 
 
-### Warnings
+
+### Warnings and extra information 
 
 `tg`: 
 For the standart TG_DECIMAL_BITS, when the angle is in between of (89.99825155, 90.00174845) _(and (269.99825155, 270.00174845))_ it will return the max value instead of calculating it (to avoid division by 0), thus why **the maximun int value its saved as a special value for "infinite"**. The range of actual values narrows and the range of special value widens as we increase the TG_DECIMAL_BITS, so for 32 bits the range should be (45,135) (225,315) _//not tested_ 
+
+
+### Efficiency of each method and tests
+
+`tg`: 
+One benchmark test on a stm H723ZG at 550 MHz that gone on a for around all possible int values (-2147483648,2147483647), having inside a % operation, two asignations, and a tg call needed around 101 minutes to process, so around 708740 tg calculations per second on practice is expected. 
+The code test was very simple:
+
+`  for(uint32_t i = 0; i < 2147483647*2-1; i = i + 1){
+	  itest = i;
+	  outputs[i%array_size] = Math::tg(i);
+}`
+Some samples of the calculations were taken to check if the values were actually the ones expected, and all of them gave positive results. 
