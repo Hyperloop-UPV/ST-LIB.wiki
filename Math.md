@@ -68,6 +68,7 @@ This is the updated list of working methods:
 
 There are also fast methods to traduce from tg to unitary, and unitary to tg, that can be used between calculations without a noticeable increase on the computation time. 
 
-###Warnings
+### Warnings
 
-For the standart TG_DECIMAL_BITS, when the angle is in between of (89.99825155, 90.00174845) it will return the max value instead of calculating it (to avoid division by 0), so have in mind that
+`tg`: 
+For the standart TG_DECIMAL_BITS, when the angle is in between of (89.99825155, 90.00174845) _(and (269.99825155, 270.00174845)) _ it will return the max value instead of calculating it (to avoid division by 0), so have in mind that. The range of this protection, and thus the precision of the calculation changes with the TG_DECIMAL_BITS value, becoming narrower the less TG_DECIMAL_BITS we have. 
