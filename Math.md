@@ -71,4 +71,4 @@ There are also fast methods to traduce from tg to unitary, and unitary to tg, th
 ### Warnings
 
 `tg`: 
-For the standart TG_DECIMAL_BITS, when the angle is in between of (89.99825155, 90.00174845) _(and (269.99825155, 270.00174845))_ it will return the max value instead of calculating it (to avoid division by 0), thus **the maximun int value its saved as a special value for "infinite"**. The range of this protection, and thus the precision of the calculation changes with the TG_DECIMAL_BITS value, becoming narrower the less TG_DECIMAL_BITS we have. 
+For the standart TG_DECIMAL_BITS, when the angle is in between of (89.99825155, 90.00174845) _(and (269.99825155, 270.00174845))_ it will return the max value instead of calculating it (to avoid division by 0), thus why **the maximun int value its saved as a special value for "infinite"**. The range of actual values narrows and the range of special value widens as we increase the TG_DECIMAL_BITS, so for 32 bits the range should be (45,135) (225,315) _(not tested)_ 
