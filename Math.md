@@ -67,3 +67,7 @@ This is the updated list of working methods:
 * `atg` : receives a tg value and returns an angle. To see how tg values work, read `tg` just abode this. The calculations uses phase and the relation of x and y on tg returns to calculate the arctangent. Making multiple the arctangent of the tangent can accumulate some error, but properly gives around the same result if not spammed. 
 
 There are also fast methods to traduce from tg to unitary, and unitary to tg, that can be used between calculations without a noticeable increase on the computation time. 
+
+###Warnings
+
+For the standart TG_DECIMAL_BITS, when the angle is in between of (89.99825155, 90.00174845) it will return the max value instead of calculating it (to avoid division by 0), so have in mind that
