@@ -74,6 +74,11 @@ There are also fast methods to traduce from tg to unitary, and unitary to tg, th
 `tg`: 
 For the standart TG_DECIMAL_BITS, when the angle is in between of (89.99825155, 90.00174845) _(and (269.99825155, 270.00174845))_ it will return the max value instead of calculating it (to avoid division by 0), thus why **the maximun int value its saved as a special value for "infinite"**. The range of actual values narrows and the range of special value widens as we increase the TG_DECIMAL_BITS, so for 32 bits the range should be (45,135) (225,315) _//not tested_ 
 
+`module`:
+The module method is sensible on some ranges. The lower the input numbers, the lesser the precission. To be exact, the lower the x+y the lower the precision, losing 1 decimal of precision per each exponent of ten it is reduced. The bare minimun for it to give a reasonable result is around 2 000 000, where the deviation is -+0.01% over the real result. For very small numbers (like 2000) error always runs down, so for near 0 results it will give 0. Have in mind this works on the (-2147483648,2147483647) range. 
+
+Also, have in mind that unlike other methods, **module only works in uint and not int**, as it needs to returns values higher than one in unitary units, which isn t posible on int. If you save the value on an int and then cast it to uint it still works perfectly, just have in mind that -180000000 isn t a negative result, but a result higher than one represented in the wrong format. 
+
 
 ### Efficiency of each method and tests
 
