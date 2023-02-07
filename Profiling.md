@@ -1,4 +1,4 @@
-We got it team, profiling with Cube is possible!
+We got it team, profiling with Cube is now possible!
 
 The configuration is quite simple, but every step has to be taken exactly as it is or it will give wrong values (ranging from a displacement of the actual values to nothing)
 
