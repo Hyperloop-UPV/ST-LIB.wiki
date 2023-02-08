@@ -6,7 +6,7 @@ First, we will need to slightly change the IOC of template-project. Do not worry
 ![image](https://user-images.githubusercontent.com/116189892/217264356-a7dea4f7-9d13-4ef6-92c2-9dc71f4f2d9e.png)
 
 
-Then we will need to change our debugging configurations. To change those, click on the downwards-pointing arrow on the right of the debug icon, then select debug configuration. There you will need to check 2 things. First check the debugging interface on the SWD mode. Second activate Serial Wire Viewer and change the core clock to the correct value. Using Cube generated code with the template-project IOC is 275 MHz, Using the ST-LIB start with the template project IOC is 88 MHz (as ST-LIB start changes one preescaler which affects the core clock)
+Then we will need to change our debugging configurations. To change those, click on the downwards-pointing arrow on the right of the debug icon, then select debug configuration. There you will need to check 2 things. First check the debugging interface on the SWD mode. Second activate Serial Wire Viewer and change the core clock to the correct value. Using Cube generated code with the template-project IOC is 275 MHz, Using the ST-LIB start for a nucleo with the template project IOC is 88 MHz (as ST-LIB start changes one preescaler which affects the core clock). For any other use just measure the Core clock frequency with `SystemCoreClock` variable (which comes with the HAL) and divide it by 2. 
 
 ![image](https://user-images.githubusercontent.com/116189892/217265946-48d9cf68-65a5-4330-bf16-c844b15a1fcd.png)
 ![image](https://user-images.githubusercontent.com/116189892/217266033-34ccd025-8071-4779-b930-804f7593bfc4.png)
