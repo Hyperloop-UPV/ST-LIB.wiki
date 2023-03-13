@@ -1,3 +1,5 @@
+## Quick VS Code Setup:
+
 ## VS code:
 ![image](https://user-images.githubusercontent.com/59616818/215046782-af1c4626-7bd3-45fb-96c3-1bdc7a2d079c.png)
 
