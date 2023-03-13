@@ -73,4 +73,4 @@ Then create a build dir and open a terminal there. The terminal should now be in
 cmake ../
 cmake --build .
 ```
-Finally, you need to move your _compile_commands.json_ to the top of the library.z
+Finally, you need to move your _compile_commands.json_ to the top of the library.
