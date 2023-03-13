@@ -9,9 +9,9 @@ Then go to VS Code:
 _**Ctrl+Shift+P**_
 
 _**C/C++ Edit Configurations (UI)**_
-
+![image](https://user-images.githubusercontent.com/59616818/224637462-f9c3047d-5a8a-4a74-b03e-4b3fe1bbaf27.png)
 ![image](https://user-images.githubusercontent.com/59616818/224637277-297e5e17-43c8-4a7f-a88a-508ddc553e4d.png)
-![Uploading image.png…]()
+
 
 
 
