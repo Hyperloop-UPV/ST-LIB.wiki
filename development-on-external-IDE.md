@@ -1,4 +1,14 @@
 ## Quick VS Code Setup:
+```
+cd ST-LIB/build
+cmake ../
+mv compile_commands.json
+```
+Then go to VS Code:
+_**Ctrl+Shift+P**_
+_**C/C++ Edit Configurations (UI)**_
+![Uploading image.png…]()
+
 
 ## VS code:
 ![image](https://user-images.githubusercontent.com/59616818/215046782-af1c4626-7bd3-45fb-96c3-1bdc7a2d079c.png)
