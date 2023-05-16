@@ -31,6 +31,10 @@ Now we must change the address of the box marked in the following image to 0x80E
 
 ![Screenshot_8](https://github.com/HyperloopUPV-H8/ST-LIB/assets/58437819/dd492554-f2a3-4eca-afb3-fbaa4b10a36d)
 
+After each change to the Option Bytes it is necessary to click Apply for these changes to take effect.
+
+![Screenshot_10](https://github.com/HyperloopUPV-H8/ST-LIB/assets/58437819/7106add2-ca79-440e-abae-c1aae375c4f6)
+
 Once these steps are done, the board is ready to be programmed!
 
 ## Optional steps
