@@ -62,7 +62,7 @@ It is time to get down to work with the necessary tools. In order to start devel
 * Github
 * Trello
 
-Seguramente estas familiarizado con algunas de estas, a continuación se explicara muy brevemente como instalarlas, aprender a usarlas corre de vuestra parte. A darle caña!
+You are probably already acquainted with some of these. The following points will briefly explain how to install them. Learning how to use them will be on your hands. Do your best!
 
 ## Git
 
