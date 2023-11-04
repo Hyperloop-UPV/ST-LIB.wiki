@@ -6,7 +6,6 @@ This section is based upon [this](https://docs.google.com/document/d/1-6Bqsr3gic
 Ethernet needs the macro DATA_IN_D2_SRAM both in C and C++ in order for it to work 
 
 To add this macro in STM32cubeIDE: 
-<img src="https://github.com/HyperloopUPV-H8/ST-LIB/assets/116189892/4f0d4069-fd3a-4d39-bcf7-4a7c6a48439f", alt="Captura1", width=200>
 ![Captura1](https://github.com/HyperloopUPV-H8/ST-LIB/assets/116189892/4f0d4069-fd3a-4d39-bcf7-4a7c6a48439f)
 ![captura2](https://github.com/HyperloopUPV-H8/ST-LIB/assets/116189892/df41505f-77f4-4a84-be45-503b895d6c7f)
 ![Captura3](https://github.com/HyperloopUPV-H8/ST-LIB/assets/116189892/e76bcf12-8b56-4eb7-8bc0-b786da904c0a)
@@ -29,32 +28,112 @@ The linker script defines the layout of the memory inside the microcontroller, a
 
 ### Fixes on lwip and ethernet
 
+#### Ill-formed interface struct start
+There are some weird cases when the structure netif doesn t complete its configuration correctly at the start of the board, which leads into Ethernet not working at all. In such cases, it is better to just restart the board completely. This line of code will make it happen automatically. 
+
+On lwip.c, inside the MX_LWIP_INIT, on the USER CODE 3 space, add the next lines:
+```
+/* USER CODE BEGIN 3 */
+  if(!netif_is_link_up(&gnetif)){
+	  HAL_NVIC_SystemReset();
+  }
+/* USER CODE END 3 */
+```
+
 #### Flag 15 bug
 
 There is a bug on LWIP that changes the flag that defines the state of the base data structure used for all the interfaces. 
 If a long enough time passes without any activity on any interface, the netif changes the flag to a 15, which isn t a defined state for the flag. 
 This workaround will reset the data structure if that were to happen. 
 
-On lwip.c, inside the MX_LWIP_PROCESS, on the USER CODE 4_3 space, add the next lines: 
+On lwip.c, inside the MX_LWIP_PROCESS method, on the USER CODE 4_3 space, add the next lines: 
 
 ```
-void MX_LWIP_Process(void)
-{
-/* USER CODE BEGIN 4_1 */
-/* USER CODE END 4_1 */
-  ethernetif_input(&gnetif);
-
-/* USER CODE BEGIN 4_2 */
-/* USER CODE END 4_2 */
-  /* Handle timeouts */
-  sys_check_timeouts();
-
-  Ethernet_Link_Periodic_Handle(&gnetif);
-
 /* USER CODE BEGIN 4_3 */
   if(gnetif.flags == 15){
 	 netif_set_up(&gnetif);
   }
 /* USER CODE END 4_3 */
+```
+#### Cache clean on ethernetif
+On LWIP/Target/ethernetif.c, on the low_level_output function, add these lines just before the _return errval_: 
+
+```SCB_CleanInvalidateDCache();
+HAL_ETH_Transmit(&heth, &TxConfig, 0);```
+
+This is a missing piece of code that is in every stm32 family but on the H7, and is known to give a bunch of problems among the community. The function should look like this after changing it:
+
+```static err_t low_level_output(struct netif *netif, struct pbuf *p)
+{
+  uint32_t i = 0U;
+  struct pbuf *q = NULL;
+  err_t errval = ERR_OK;
+  ETH_BufferTypeDef Txbuffer[ETH_TX_DESC_CNT] = {0};
+
+  memset(Txbuffer, 0 , ETH_TX_DESC_CNT*sizeof(ETH_BufferTypeDef));
+
+  for(q = p; q != NULL; q = q->next)
+  {
+    if(i >= ETH_TX_DESC_CNT)
+      return ERR_IF;
+
+    Txbuffer[i].buffer = q->payload;
+    Txbuffer[i].len = q->len;
+
+    if(i>0)
+    {
+      Txbuffer[i-1].next = &Txbuffer[i];
+    }
+
+    if(q->next == NULL)
+    {
+      Txbuffer[i].next = NULL;
+    }
+
+    i++;
+  }
+
+  TxConfig.Length = p->tot_len;
+  TxConfig.TxBuffer = Txbuffer;
+  TxConfig.pData = p;
+
+  SCB_CleanInvalidateDCache();
+
+  HAL_ETH_Transmit(&heth, &TxConfig, 0);
+
+  return errval;
+}```
+
+#### Ill-formed PHY configuration
+Same as _Ill-formed interface struct start_, there are a few specific cases where the PHY interrupt for the Ethernet isn t correctly configured on hardware. This leads into an error on each access to the PHYRegister, and is the only known case for an error on the PHYRegister access to happen at all. The solution is, again, just reset the board entirely when this happens.
+
+On LWIP/Target/ethernetif.c, modify ETH_PHY_IO_ReadReg: 
+
+```
+int32_t ETH_PHY_IO_ReadReg(uint32_t DevAddr, uint32_t RegAddr, uint32_t *pRegVal)
+{
+  if(HAL_ETH_ReadPHYRegister(&heth, DevAddr, RegAddr, pRegVal) != HAL_OK)
+  {
+    HAL_NVIC_SystemReset();
+    return -1;
+  }
+
+  return 0;
 }
 ```
+
+and ETH_PHY_IO_WriteReg:  
+
+```
+int32_t ETH_PHY_IO_WriteReg(uint32_t DevAddr, uint32_t RegAddr, uint32_t RegVal)
+{
+  if(HAL_ETH_WritePHYRegister(&heth, DevAddr, RegAddr, RegVal) != HAL_OK)
+  {
+    HAL_NVIC_SystemReset();
+    return -1;
+  }
+
+  return 0;
+}
+```
+
