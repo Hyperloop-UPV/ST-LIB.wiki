@@ -12,7 +12,8 @@ To add this macro in STM32cubeIDE:
 
 ### Modify the Flash linker script 
 The linker script defines the layout of the memory inside the microcontroller, and we need an space inside the Flash in order for Ethernet to work. For that, we will add to the linker script _STM32H723ZGTX_FLASH.id_ these lines: 
-``` /* ETH_CODE: add placement of DMA descriptors, rest is used by RX_POOL */
+``` 
+/* ETH_CODE: add placement of DMA descriptors, rest is used by RX_POOL */
   .lwip_sec (NOLOAD) :
   {
     . = ABSOLUTE(0x30000000);
@@ -21,4 +22,5 @@ The linker script defines the layout of the memory inside the microcontroller, a
     . = ABSOLUTE(0x30000100);
     *(.TxDecripSection)
     
-  } >RAM_D2```
+  } >RAM_D2
+```
