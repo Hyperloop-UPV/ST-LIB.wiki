@@ -102,7 +102,8 @@ This is a missing piece of code that is in every stm32 family but on the H7, and
   HAL_ETH_Transmit(&heth, &TxConfig, 0);
 
   return errval;
-}```
+}
+```
 
 #### Ill-formed PHY configuration
 Same as _Ill-formed interface struct start_, there are a few specific cases where the PHY interrupt for the Ethernet isn t correctly configured on hardware. This leads into an error on each access to the PHYRegister, and is the only known case for an error on the PHYRegister access to happen at all. The solution is, again, just reset the board entirely when this happens.
