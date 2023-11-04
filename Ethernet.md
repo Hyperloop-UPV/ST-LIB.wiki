@@ -26,9 +26,9 @@ The linker script defines the layout of the memory inside the microcontroller, a
   } >RAM_D2
 ```
 
-###Fixes on lwip and ethernet
+### Fixes on lwip and ethernet
 
-####Flag 15 bug
+#### Flag 15 bug
 
 There is a bug on LWIP that changes the flag that defines the state of the base data structure used for all the interfaces. 
 If a long enough time passes without any activity on any interface, the netif changes the flag to a 15, which isn t a defined state for the flag. 
