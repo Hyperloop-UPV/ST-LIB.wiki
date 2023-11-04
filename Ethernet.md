@@ -137,4 +137,6 @@ int32_t ETH_PHY_IO_WriteReg(uint32_t DevAddr, uint32_t RegAddr, uint32_t RegVal)
   return 0;
 }
 ```
+#### after generating code
+When code is generated on the stm32cubeIDE, the changes into ethernetif.c are removed (as they are not inside USER CODE), so they need to be added again. This affects only the bugs _Cache clean on ethernetif_ and _Ill-formed PHY configuration_
 
