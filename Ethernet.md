@@ -25,3 +25,35 @@ The linker script defines the layout of the memory inside the microcontroller, a
     
   } >RAM_D2
 ```
+
+###Fixes on lwip and ethernet
+
+####Flag 15 bug
+
+There is a bug on LWIP that changes the flag that defines the state of the base data structure used for all the interfaces. 
+If a long enough time passes without any activity on any interface, the netif changes the flag to a 15, which isn t a defined state for the flag. 
+This workaround will reset the data structure if that were to happen. 
+
+On lwip.c, inside the MX_LWIP_PROCESS, on the USER CODE 4_3 space, add the next lines: 
+
+```
+void MX_LWIP_Process(void)
+{
+/* USER CODE BEGIN 4_1 */
+/* USER CODE END 4_1 */
+  ethernetif_input(&gnetif);
+
+/* USER CODE BEGIN 4_2 */
+/* USER CODE END 4_2 */
+  /* Handle timeouts */
+  sys_check_timeouts();
+
+  Ethernet_Link_Periodic_Handle(&gnetif);
+
+/* USER CODE BEGIN 4_3 */
+  if(gnetif.flags == 15){
+	 netif_set_up(&gnetif);
+  }
+/* USER CODE END 4_3 */
+}
+```
