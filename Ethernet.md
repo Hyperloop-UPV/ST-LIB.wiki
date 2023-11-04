@@ -24,4 +24,4 @@ The linker script defines the layout of the memory inside the microcontroller, a
     *(.TxDecripSection)
     
   } >RAM_D2
-<\code>
+</code>
