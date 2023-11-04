@@ -1,5 +1,5 @@
 # CONFIGURATION NEEDED FOR ETHERNET
-This section is based upon [this](https://docs.google.com/document/d/1-6Bqsr3gicfDF1izugoqS8m9gcl9ZHOhF0PPaLRgR5M/edit)document written by Pablo, which explains how to make an Ethernet project from scratch. 
+This section is based upon [this](https://docs.google.com/document/d/1-6Bqsr3gicfDF1izugoqS8m9gcl9ZHOhF0PPaLRgR5M/edit) document written by Pablo, which explains how to make an Ethernet project from scratch. 
 
 
 ### Modify preprocessor symbols on compiler
@@ -13,8 +13,8 @@ To add this macro in STM32cubeIDE:
 ### Modify the Flash linker script 
 The linker script defines the layout of the memory inside the microcontroller, and we need an space inside the Flash in order for Ethernet to work. For that, we will add to the linker script _STM32H723ZGTX_FLASH.id_ these lines: 
 
-<code>
-/* ETH_CODE: add placement of DMA descriptors, rest is used by RX_POOL */
+
+``/* ETH_CODE: add placement of DMA descriptors, rest is used by RX_POOL */
   .lwip_sec (NOLOAD) :
   {
     . = ABSOLUTE(0x30000000);
@@ -23,5 +23,5 @@ The linker script defines the layout of the memory inside the microcontroller, a
     . = ABSOLUTE(0x30000100);
     *(.TxDecripSection)
     
-  } >RAM_D2
-</code>
+  } >RAM_D2``
+
