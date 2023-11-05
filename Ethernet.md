@@ -5,7 +5,7 @@ This section is based upon [this](https://docs.google.com/document/d/1-6Bqsr3gic
 ### Modify preprocessor symbols on compiler
 Ethernet needs the macro DATA_IN_D2_SRAM both in C and C++ in order for it to work 
 
-To add this macro in STM32cubeIDE: 
+To add this macro in STM32cubeIDE:              .
 ![Captura1](https://github.com/HyperloopUPV-H8/ST-LIB/assets/116189892/4f0d4069-fd3a-4d39-bcf7-4a7c6a48439f)
 ![captura2](https://github.com/HyperloopUPV-H8/ST-LIB/assets/116189892/df41505f-77f4-4a84-be45-503b895d6c7f)
 ![Captura3](https://github.com/HyperloopUPV-H8/ST-LIB/assets/116189892/e76bcf12-8b56-4eb7-8bc0-b786da904c0a)
@@ -137,7 +137,33 @@ int32_t ETH_PHY_IO_WriteReg(uint32_t DevAddr, uint32_t RegAddr, uint32_t RegVal)
   return 0;
 }
 ```
-#### after generating code
+### network configuration
+There are multiple reasons why an user may need to modify the network configuration of the template project. If the network has a net interface other than 192.168.0.x, if you are planning on using more than one stm32 on the same network, or you are interested in changing the mac for any reason, you will need to configurate properly these lwip parameters:
+
+#### board ip address
+ST-LIB doesn t have the utility to use dynamic ips, so you have to assign one manually that is available in the network in which the board will be connected. ST-LIB will resolve DHCP on itself, so you only need to change the array declared in template-project/LWIP/App/lwip.c on MX_LWIP_INIT (lines 63 to 66).
+
+Below, an example to configurate the board ip address to 70.77.37.4:
+```void MX_LWIP_Init(void)
+{
+  /* IP addresses initialization */
+  IP_ADDRESS[0] = 192;
+  IP_ADDRESS[1] = 168;
+  IP_ADDRESS[2] = 1;
+  IP_ADDRESS[3] = 4;
+  NETMASK_ADDRESS[0] = 255;
+  NETMASK_ADDRESS[1] = 255;
+  NETMASK_ADDRESS[2] = 0;
+  NETMASK_ADDRESS[3] = 0;
+  GATEWAY_ADDRESS[0] = 192;
+  GATEWAY_ADDRESS[1] = 168;
+  GATEWAY_ADDRESS[2] = 1;
+  GATEWAY_ADDRESS[3] = 1;```
+
+
+
+
+### after generating code
 When code is generated on the stm32cubeIDE, the changes into ethernetif.c are removed (as they are not inside USER CODE), so they need to be added again. This affects only the bugs _Cache clean on ethernetif_ and _Ill-formed PHY configuration_.
 
 Additionally, the configuration for the mac, ip, interface and gateaway are also reset to the ones configurated in the .ioc, and as such, may need to be changed again. 
