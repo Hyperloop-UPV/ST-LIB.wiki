@@ -144,24 +144,47 @@ There are multiple reasons why an user may need to modify the network configurat
 ST-LIB doesn t have the utility to use dynamic ips, so you have to assign one manually that is available in the network in which the board will be connected. ST-LIB will resolve DHCP on itself, so you only need to change the array declared in template-project/LWIP/App/lwip.c on MX_LWIP_INIT (lines 63 to 66).
 
 Below, an example to configurate the board ip address to 70.77.37.4:
-```void MX_LWIP_Init(void)
+```
+void MX_LWIP_Init(void)
 {
   /* IP addresses initialization */
-  IP_ADDRESS[0] = 192;
-  IP_ADDRESS[1] = 168;
-  IP_ADDRESS[2] = 1;
+  IP_ADDRESS[0] = 70;
+  IP_ADDRESS[1] = 77;
+  IP_ADDRESS[2] = 37;
   IP_ADDRESS[3] = 4;
-  NETMASK_ADDRESS[0] = 255;
-  NETMASK_ADDRESS[1] = 255;
-  NETMASK_ADDRESS[2] = 0;
-  NETMASK_ADDRESS[3] = 0;
-  GATEWAY_ADDRESS[0] = 192;
-  GATEWAY_ADDRESS[1] = 168;
-  GATEWAY_ADDRESS[2] = 1;
-  GATEWAY_ADDRESS[3] = 1;```
+  ...
+```
 
+#### board network mask
+The network mask will indicate the board (and any other device connected on the network) which ip's can be directly accessed without comunicating out of the network. This mask is dependant on the network that the board is connected and is equal for all of the connected devices inside the network.
 
+Most common networks use 255.255.0.0 and 255.255.255.0 masks. The configuration is made on template-project/LWIP/App/lwip.c on MX_LWIP_INIT, just below of the ip address configuration (lines 67-70), and works the same as the ip address configuration (from right to left on the matrix)
 
+#### gateaway address
+If the board needs to comunicate with a device that is not available in the network interface (defined by the network mask), the board will send the message meant for that device to the gateaway address (commonly the router or switch), wrapped with the target's ip. If the board is not meant to comunicate with a device out of the network interface, this configuration is not needed.
+
+The configuration is made on template-project/LWIP/App/lwip.c on MX_LWIP_INIT, on lines 71-74. Works the same as the other configurations in this file.
+
+#### mac address
+To resolve the DHCP and ARP comunication, the board needs a 'physical' address that is unique to itself. It can be any address as long as no other device in the network has it, as there is no protocol to resolve MAC address conflicts. The most common practice is to change the last numbers to the values at the end of the board's ip address (the first 3 numbers will make sure that the MAC address cannot conflict with any devices but stm boards), but any array of numbers not used on the network will do. 
+
+The configuration is made on template-project/LWIP/Target/ethernetif.c on low_level_init, on lines 195-200. Following the standard procedure, for the ip 70.77.37.4 and mask 255.255.0.0, we would change the last two numbers of the MAC to 37 and 4: 
+
+```
+static void low_level_init(struct netif *netif)
+{
+  HAL_StatusTypeDef hal_eth_init_status = HAL_OK;
+  /* Start ETH HAL Init */
+
+   uint8_t MACAddr[6] ;
+  heth.Instance = ETH;
+  MACAddr[0] = 0x00;
+  MACAddr[1] = 0x80;
+  MACAddr[2] = 0xE1;
+  MACAddr[3] = 0x00;
+  MACAddr[4] = 37;
+  MACAddr[5] = 4;
+```
 
 ### after generating code
 When code is generated on the stm32cubeIDE, the changes into ethernetif.c are removed (as they are not inside USER CODE), so they need to be added again. This affects only the bugs _Cache clean on ethernetif_ and _Ill-formed PHY configuration_.
