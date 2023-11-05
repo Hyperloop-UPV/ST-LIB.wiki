@@ -5,7 +5,8 @@ This section is based upon [this](https://docs.google.com/document/d/1-6Bqsr3gic
 ### Modify preprocessor symbols on compiler
 Ethernet needs the macro DATA_IN_D2_SRAM both in C and C++ in order for it to work 
 
-To add this macro in STM32cubeIDE:              .
+To add this macro in STM32cubeIDE: 
+-------------------------------------------------------------------------------
 ![Captura1](https://github.com/HyperloopUPV-H8/ST-LIB/assets/116189892/4f0d4069-fd3a-4d39-bcf7-4a7c6a48439f)
 ![captura2](https://github.com/HyperloopUPV-H8/ST-LIB/assets/116189892/df41505f-77f4-4a84-be45-503b895d6c7f)
 ![Captura3](https://github.com/HyperloopUPV-H8/ST-LIB/assets/116189892/e76bcf12-8b56-4eb7-8bc0-b786da904c0a)
