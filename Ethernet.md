@@ -203,12 +203,68 @@ When ST-LIB::start() is run, it will wait until a proper ethernet connection is 
 
 After a proper ethernet interface is established, ST-LIB::update() needs to be run on a loop to make housekeeping tasks, process messages, and keep connections alive. LWIP has buffers for each of these tasks, and as such, there is not an strict time constraint to be met. Because of that, common practice is to put ST-LIB::update() on the main loop. 
 
-####IPV4
+#### IPV4
 IPV4 is the class that handles all the ips in the ST-LIB. IPV4 can receive a string or an ip_addr_t (lwip variable used for ips) on its constructor, and after being built it will hold both values, making them interchangeable. 
 
 All classes on the ST-LIB that interact with the Ethernet interface have at least one IPV4, which will hold the string value for debugging and the ip_addr_t value to handle the LWIP code. 
 
-####
+#### Packets and Orders
+The Packet class and its childs are quite complex on the way they work, but simple to use. Because of that, we will explain only the latter here, and the inner workings will have its own page. 
 
+The Packet class its a template defined by the size of its payload and the values held by it. Given an example where a packet holds three ints, its template will be <12,int,int,int>. In most cases the template resolves itself. 
 
+The constructor of the Packet class starts with a uint16_t value known as the packet id. This value, added to the payload as the first two bytes, will differenciate one packet type from the others, so they can be casted properly when received. This means that a packet has to be defined both on the sending and receiving end. 
 
+After the packet id, the constructor receives the pointers to the values to be sent (or received); and the orders also receive a function to be executed when the packet is received. After being properly built, the Ethernet classes will handle the packets received with the given id, and the user will only need them to use a send function. 
+
+### UDP
+UDP comunication is quite simple, you create a DatagramSocket which will receive all defined packets sent to the board by a given ip, and a send function that receives a packet and sends it to the ip of the DatagramSocket. It is the fastest, simplest, and most clear-cut way of communication. 
+
+But it has its flaws. As UDP doesn t use the concept of connection to work, there is no way to know if a message is received by the other end, or if there is even an end to receive the messages to begin with. Furthermore, it doesn t have a protocol to recover lost messages, so there is a very small, non-zero chance for a packet to be lost even if both ends of the Socket are up and working. It is considered the less safe communication protocol because of that, and has to be used having in account that the message may not reach the other end. 
+
+Below, an example of a DatagramSocket, connecting our board (70.77.37.4) to a device on the ip 70.77.37.9, using the port 10000:
+```
+ST-LIB::start("70.77.37.4") 
+StackPacket hello(100);
+DatagramSocket connection("70.77.37.4",10000,"70.77.37.9",10000);
+while(1){
+ST-LIB::update();
+}
+```
+
+### TCP
+TCP communication is the opposite of the UDP. Its slower, uses a server - client structure, and needs set-up and housekeeping to work properly. Its advantages are: 
+* you know if the other end is available for communication
+* you are sure that the sent packet will be received by the other end on a given timeframe (if the other end is still connected)
+* you can better control when you want to receive packets. 
+* you can debug better the packets, as they hold the time when they were given inside of them, among other useful information
+
+For a TCP connection, there is a client side and a server side, the first one connects to the second, and the server can only wait for clients to connect, and not establish a connection to an ip by itself. Below, an example of 70.77.37.4 client connecting to 70.77.37.9 server, sending a hello order each second:
+```
+ST-LIB::start("70.77.37.4") 
+StackPacket hello(100);
+Socket client("70.77.37.4",10000,"70.77.37.9",10000);
+Time::register_low_precision_alarm(1000, [&](){
+   if(client.is_connected()){
+       client.send_order(hello);
+   }
+});
+while(1){
+    ST-LIB::update();
+}
+```
+
+and the server side, which sends a hello order each second: 
+```
+ST-LIB::start("70.77.37.9") 
+StackPacket hello(100);
+ServerSocket server("70.77.37.9",10000);
+Time::register_low_precision_alarm(1000, [&](){
+   if(server.is_connected()){
+       server.send_order(hello);
+   }
+});
+while(1){
+   ST-LIB::update();
+}
+```
