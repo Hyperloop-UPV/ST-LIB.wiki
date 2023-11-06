@@ -1,4 +1,4 @@
-# CONFIGURATION NEEDED FOR ETHERNET
+# Configuration needed for Ethernet
 This section is based upon [this](https://docs.google.com/document/d/1-6Bqsr3gicfDF1izugoqS8m9gcl9ZHOhF0PPaLRgR5M/edit) document written by Pablo, which explains how to make an Ethernet project from scratch. 
 
 
@@ -191,4 +191,24 @@ static void low_level_init(struct netif *netif)
 When code is generated on the stm32cubeIDE, the changes into ethernetif.c are removed (as they are not inside USER CODE), so they need to be added again. This affects only the bugs _Cache clean on ethernetif_ and _Ill-formed PHY configuration_.
 
 Additionally, the configuration for the mac, ip, interface and gateaway are also reset to the ones configurated in the .ioc, and as such, may need to be changed again. 
+
+# Using Ethernet
+### Common Interfaces
+#### Minimun Code for Ethernet to work
+All ethernet utilities and protocols need the basics of ethernet working, which are handled by the ST-LIB. The first thing needed to get started is to give the ip to the _ST-LIB::start()_. This function has a base ip so the user doesn t need to bother with Ethernet if he doesn t want to use it. 
+
+Yet, if you want to use Ethernet and you are using a board ip different from 192.168.0.3, you will need to provide your ip on the ST-LIB::start() and on each class that uses Ethernet comunication. While LWIP receives the ip on an array format, ST-LIB uses a string format. An example of the ST-LIB::start() for ip 70.77.37.4 would be _ST-LIB::start("70.77.37.4")_.
+
+When ST-LIB::start() is run, it will wait until a proper ethernet connection is made, so he can establish a working interface and assure that comunication can be held. The ST-LIB assumes that no code has to be run until these are made, and as such, not having an ethernet cable connected will make the board halt. If a user wants to make a code that works without an ethernet cable, he will need to comment the Ethernet lines inside HALAL::start() (which is itself inside ST-LIB::start())
+
+After a proper ethernet interface is established, ST-LIB::update() needs to be run on a loop to make housekeeping tasks, process messages, and keep connections alive. LWIP has buffers for each of these tasks, and as such, there is not an strict time constraint to be met. Because of that, common practice is to put ST-LIB::update() on the main loop. 
+
+####IPV4
+IPV4 is the class that handles all the ips in the ST-LIB. IPV4 can receive a string or an ip_addr_t (lwip variable used for ips) on its constructor, and after being built it will hold both values, making them interchangeable. 
+
+All classes on the ST-LIB that interact with the Ethernet interface have at least one IPV4, which will hold the string value for debugging and the ip_addr_t value to handle the LWIP code. 
+
+####
+
+
 
