@@ -268,3 +268,5 @@ while(1){
    ST-LIB::update();
 }
 ```
+
+ServerSocket is an end to end connection, that accepts only one client. If the user needs more than one client on the same ip and port, he will need to use the Server class, which works exactly as ServerSocket but handles multiple connections, and has additional functions. 
