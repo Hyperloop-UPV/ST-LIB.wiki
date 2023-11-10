@@ -211,7 +211,9 @@ All classes on the ST-LIB that interact with the Ethernet interface have at leas
 #### Packets and Orders
 The Packet class and its childs are quite complex on the way they work, but simple to use. Because of that, we will explain only the latter here, and the inner workings will have its own page. 
 
-The Packet class its a template defined by the size of its payload and the values held by it. Given an example where a packet holds three ints, its template will be <12,int,int,int>. In most cases the template resolves itself. 
+The Packet and Order classes themselves are virtual classes created as a base for their two variants: heap and stack. The StackPacket, StackOrder, HeapPacket and HeapOrder are the usable classes with a constructor to define them and functions to be called by the Ethernet classes. The user itself doesn t need to use any of the Packet and Order child's functions, and should instead use the functions of the communication classes, such as DatagramSocket or ServerSocket. The only thing needed by the user to set a working packet is to call the constructor. 
+
+The childs of Packet and Order themselves are templates defined by the size of its payload and the values held by it. Given an example where a packet holds three ints, its template will be <12,int,int,int>. In most cases the template resolves itself. 
 
 The constructor of the Packet class starts with a uint16_t value known as the packet id. This value, added to the payload as the first two bytes, will differenciate one packet type from the others, so they can be casted properly when received. This means that a packet has to be defined both on the sending and receiving end. 
 
