@@ -219,6 +219,10 @@ The constructor of these classes starts with a uint16_t value known as the packe
 
 After the packet id, the constructor receives the pointers to the values to be sent (or received); and the orders also receive a function to be executed when the message is received. After being properly built, the Ethernet classes will handle the packets received with the given id, and the user will only need them to use the packet classes as a parameter for the send_order functions for the ethernet communication protocol classes. 
 
+´´´
+
+´´´
+
 ### UDP
 UDP comunication is quite simple, you create a DatagramSocket which will receive all defined packets sent to the board by a given ip, and a send function that receives a packet and sends it to the ip of the DatagramSocket. It is the fastest, simplest, and most clear-cut way of communication. 
 
