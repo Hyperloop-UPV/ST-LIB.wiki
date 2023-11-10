@@ -215,9 +215,9 @@ The Packet and Order classes themselves are virtual classes created as a base fo
 
 The childs of Packet and Order themselves are templates defined by the size of its payload and the values held by it. Given an example where a packet holds three ints, its template will be <12,int,int,int>. In most cases the template resolves itself. 
 
-The constructor of the Packet class starts with a uint16_t value known as the packet id. This value, added to the payload as the first two bytes, will differenciate one packet type from the others, so they can be casted properly when received. This means that a packet has to be defined both on the sending and receiving end. 
+The constructor of these classes starts with a uint16_t value known as the packet id. This value, added to the payload as the first two bytes, will differenciate one packet type from the others, so they can be casted properly when received. This means that a packet has to be defined both on the sending and receiving end. 
 
-After the packet id, the constructor receives the pointers to the values to be sent (or received); and the orders also receive a function to be executed when the packet is received. After being properly built, the Ethernet classes will handle the packets received with the given id, and the user will only need them to use a send function. 
+After the packet id, the constructor receives the pointers to the values to be sent (or received); and the orders also receive a function to be executed when the message is received. After being properly built, the Ethernet classes will handle the packets received with the given id, and the user will only need them to use the packet classes as a parameter for the send_order functions for the ethernet communication protocol classes. 
 
 ### UDP
 UDP comunication is quite simple, you create a DatagramSocket which will receive all defined packets sent to the board by a given ip, and a send function that receives a packet and sends it to the ip of the DatagramSocket. It is the fastest, simplest, and most clear-cut way of communication. 
