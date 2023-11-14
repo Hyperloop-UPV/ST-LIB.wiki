@@ -221,7 +221,7 @@ After the packet_id, the constructor receives the pointers to the values to be s
 
 Below an example of how to declare a StackOrder with id 100 that receives a number and executes the useless function. It has to be declared after ST-LIB::start():
 
-´´´
+```
 uint32_t useless_count = 0;
 uint32_t received_number = 0;
 
@@ -236,7 +236,7 @@ int main(){
         ST-LIB::update();
     }   
 }
-´´´
+```
 This code wouldn t be able to receive the Order as there is no communication protocol declared on any port, so the board doesn t listen to any incoming message. But it is an example of how to declare an Order to be received and processed by the board.
 
 ### UDP
