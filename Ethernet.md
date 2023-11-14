@@ -209,19 +209,35 @@ IPV4 is the class that handles all the ips in the ST-LIB. IPV4 can receive a str
 All classes on the ST-LIB that interact with the Ethernet interface have at least one IPV4, which will hold the string value for debugging and the ip_addr_t value to handle the LWIP code. 
 
 #### Packets and Orders
-The Packet class and its childs are quite complex on the way they work, but simple to use. Because of that, we will explain only the latter here, and the inner workings will have its own page. 
+The Packet class and its children are quite complex on the way they work, but simple to use. Because of that, we will explain only the latter here, and the inner workings will have its own page. 
 
-The Packet and Order classes themselves are virtual classes created as a base for their two variants: heap and stack. The StackPacket, StackOrder, HeapPacket and HeapOrder are the usable classes with a constructor to define them and functions to be called by the Ethernet classes. The user itself doesn t need to use any of the Packet and Order child's functions, and should instead use the functions of the communication classes, such as DatagramSocket or ServerSocket. The only thing needed by the user to set a working packet is to call the constructor. 
+The Packet, Order, StackPacket and HeapPacket classes themselves are virtual classes created as a base structure for the instantiable classes. The StackOrder and HeapOrder are the usable classes with a constructor intended to define them and functions to be called by the Ethernet protocol classes, which we will refer now on as _Orders_ or _Order instance_. 
 
-The childs of Packet and Order themselves are templates defined by the size of its payload and the values held by it. Given an example where a packet holds three ints, its template will be <12,int,int,int>. In most cases the template resolves itself. 
+The user itself doesn t need to use any of the Orders functions, and should instead use the functions of the communication classes, such as DatagramSocket or ServerSocket. The only thing needed by the user to set a working Order instance is to call the constructor. The Orders themselves are templates defined by the size of its payload, the values held by it, and an optional callback executed each time the packet is received. Given an example where a packet holds three ints, its template will be <12,int,int,int>. In most cases the template resolves itself. 
 
-The constructor of these classes starts with a uint16_t value known as the packet id. This value, added to the payload as the first two bytes, will differenciate one packet type from the others, so they can be casted properly when received. This means that a packet has to be defined both on the sending and receiving end. 
+The constructor of these classes starts with a uint16_t value known as the packet_id. This value, added to the payload as the first two bytes, will differenciate one packet type from the others, so they can be casted properly when received. This means that a Order instance has to be defined both on the sending and receiving end. 
 
-After the packet id, the constructor receives the pointers to the values to be sent (or received); and the orders also receive a function to be executed when the message is received. After being properly built, the Ethernet classes will handle the packets received with the given id, and the user will only need them to use the packet classes as a parameter for the send_order functions for the ethernet communication protocol classes. 
+After the packet_id, the constructor receives the pointers to the values to be sent (or received); and there is an option to put in the constructor a function to be executed each time a packet with the proper packet_id is received. After being built, the Ethernet classes will handle the packets received with a registered id, and the user will only need them to use the Order instances as a parameter for the send_order functions for the ethernet communication protocol classes. 
+
+Below an example of how to declare a StackOrder with id 100 that receives a number and executes the useless function. It has to be declared after ST-LIB::start():
 
 ´´´
+uint32_t useless_count = 0;
+uint32_t received_number = 0;
 
+void useless(){
+received_useless++;
+}
+
+int main(){
+    ST-LIB::start("70.77.37.4");
+    StackOrder ping(100,&received_number,useless);
+    while(1){
+        ST-LIB::update();
+    }   
+}
 ´´´
+This code wouldn t be able to receive the Order as there is no communication protocol declared on any port, so the board doesn t listen to any incoming message. But it is an example of how to declare an Order to be received and processed by the board.
 
 ### UDP
 UDP comunication is quite simple, you create a DatagramSocket which will receive all defined packets sent to the board by a given ip, and a send function that receives a packet and sends it to the ip of the DatagramSocket. It is the fastest, simplest, and most clear-cut way of communication. 
@@ -231,7 +247,7 @@ But it has its flaws. As UDP doesn t use the concept of connection to work, ther
 Below, an example of a DatagramSocket, connecting our board (70.77.37.4) to a device on the ip 70.77.37.9, using the port 10000:
 ```
 ST-LIB::start("70.77.37.4") 
-StackPacket hello(100);
+StackOrder hello(100);
 DatagramSocket connection("70.77.37.4",10000,"70.77.37.9",10000);
 while(1){
 ST-LIB::update();
@@ -248,7 +264,7 @@ TCP communication is the opposite of the UDP. Its slower, uses a server - client
 For a TCP connection, there is a client side and a server side, the first one connects to the second, and the server can only wait for clients to connect, and not establish a connection to an ip by itself. Below, an example of 70.77.37.4 client connecting to 70.77.37.9 server, sending a hello order each second:
 ```
 ST-LIB::start("70.77.37.4") 
-StackPacket hello(100);
+StackOrder hello(100);
 Socket client("70.77.37.4",10000,"70.77.37.9",10000);
 Time::register_low_precision_alarm(1000, [&](){
    if(client.is_connected()){
@@ -263,7 +279,7 @@ while(1){
 and the server side, which sends a hello order each second: 
 ```
 ST-LIB::start("70.77.37.9") 
-StackPacket hello(100);
+StackOrder hello(100);
 ServerSocket server("70.77.37.9",10000);
 Time::register_low_precision_alarm(1000, [&](){
    if(server.is_connected()){
