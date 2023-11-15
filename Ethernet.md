@@ -278,7 +278,7 @@ while(1){
 
 and the server side, which sends a hello order each second: 
 ```
-ST-LIB::start("70.77.37.9") 
+ST-LIB::start("70.77.37.9"); 
 StackOrder hello(100);
 ServerSocket server("70.77.37.9",10000);
 Time::register_low_precision_alarm(1000, [&](){
